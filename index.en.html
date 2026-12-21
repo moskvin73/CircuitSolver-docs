@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitSolver — Documentation</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.en.html" class="brand">
+        <span>CircuitSolver</span>
+        <span class="brand-badge">v0.1.0 Docs</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.en.html" class="active">Overview</a>
+        <a href="language.en.html">Input Language</a>
+        <a href="errors_en.html">Error Codes</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <a href="index.html">RU</a>
+          <a href="index.en.html" class="active">EN</a>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <button type="button" class="btn" id="themeToggle">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Contents</div>
+      <input type="search" id="tocFilter" class="sidebar-filter" placeholder="Filter sections...">
+      <ul class="toc-list">
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#features">2. Key Features</a></li>
+        <li><a href="#quick-start">3. Input Language Quick Start</a></li>
+        <li><a href="#c-api">4. C API Integration</a></li>
+        <li><a href="#sections">5. Documentation Sections</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <section id="overview">
+        <h1>CircuitSolver Documentation</h1>
+        <p>
+          <strong>CircuitSolver</strong> is a cross-platform C++20 library (Windows <code>.dll</code> / GNU/Linux <code>.so</code>) for symbolic-numerical modeling and simulation of linear and nonlinear electrical circuits.
+        </p>
+        <div class="callout">
+          The library source code is licensed under MIT and hosted at
+          <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a>.
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>2. Key Features</h2>
+        <ul>
+          <li><strong>Declarative Circuit Netlist DSL:</strong> branch definitions via constitutive equations (<code>%U</code>, <code>%I</code>), differential/integral operators (<code>%diff</code>, <code>%int</code>), hierarchical <code>subckt</code> blocks, and parameter expressions.</li>
+          <li><strong>SI Prefixes &amp; Localized Units:</strong> native recognition of engineering suffixes in English and localized scripts (e.g., <code>220V</code>, <code>10kOhm</code>, <code>4.7uF</code>, <code>100mH</code>).</li>
+          <li><strong>Unicode &amp; Auto-Encoding Detection:</strong> supports UTF-8 (with/without BOM), UTF-16LE, and UTF-16BE as well as Unicode identifiers.</li>
+          <li><strong>Structured Diagnostics:</strong> <code>[CAT-XXX]</code> diagnostic codes with file, line, and column span tracking, configurable severity overrides, and localized messages.</li>
+        </ul>
+      </section>
+
+      <section id="quick-start">
+        <h2>3. Input Language Quick Start</h2>
+        <p>Example of a circuit declaration with frequency parameters:</p>
+<pre><code>const w_50 = 2 * pi * 50Hz;
+
+circuit three_phase_demo {
+    params
+        U_line   = 380V,
+        U_phase  = U_line / sqrt(3),
+        Ra       = 10Ohm,
+        Rb       = 20Ohm,
+        Rc       = 40Ohm;
+}</code></pre>
+      </section>
+
+      <section id="c-api">
+        <h2>4. C API Integration</h2>
+        <p>
+          The library exports a C-compatible ABI (<code>CircuitSolver.h</code>) for integration with C, C++, C#, Python, and other environments:
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>C API Function</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CreateSolver(int type)</code></td>
+              <td>Creates a solver instance (<code>SOLVER_REAL</code> or <code>SOLVER_COMPLEX</code>).</td>
+            </tr>
+            <tr>
+              <td><code>CalculateCircuit(handle, netlist)</code></td>
+              <td>Compiles the netlist and executes circuit analysis.</td>
+            </tr>
+            <tr>
+              <td><code>GetResult(handle, buf, &amp;size)</code></td>
+              <td>Retrieves computed voltages, currents, and measurements.</td>
+            </tr>
+            <tr>
+              <td><code>GetSolverDiagnostics(handle, buf, &amp;size)</code></td>
+              <td>Retrieves the formatted diagnostics report.</td>
+            </tr>
+            <tr>
+              <td><code>SetDllLanguage(const char* lang)</code></td>
+              <td>Switches the diagnostic message language (<code>"en"</code>, <code>"ru"</code>, etc.).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sections">
+        <h2>5. Documentation Sections</h2>
+        <ul>
+          <li><a href="language.en.html"><strong>Input Language Reference</strong></a> — netlist file syntax, <code>%option</code> and <code>%include</code> directives, SI unit suffixes, encodings, and comments.</li>
+          <li><a href="errors_en.html"><strong>Diagnostic Error Codes [CAT-XXX]</strong></a> — complete reference of lexer, parser, semantic, and solver diagnostics with examples.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="js/docs.js"></script>
+</body>
+</html>
