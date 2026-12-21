@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitSolver — Справочник входного языка</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span>CircuitSolver</span>
+        <span class="brand-badge">v0.1.0 Docs</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Обзор</a>
+        <a href="language.html" class="active">Входной язык</a>
+        <a href="errors_ru.html">Коды ошибок</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <a href="language.html" class="active">RU</a>
+          <a href="language.en.html">EN</a>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <button type="button" class="btn" id="themeToggle">🌙 Тёмная</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Содержание</div>
+      <input type="search" id="tocFilter" class="sidebar-filter" placeholder="Фильтр разделов...">
+      <ul class="toc-list">
+        <li><a href="#lexical">1. Лексическая структура</a></li>
+        <li><a href="#numbers">2. Числа и приставки СИ</a></li>
+        <li><a href="#directives">3. Директивы %option и %include</a></li>
+        <li><a href="#structure">4. Структура файла и блоки</a></li>
+        <li><a href="#components">5. Определение ветвей (%U, %I)</a></li>
+        <li><a href="#analyze">6. Блок анализа (%dc, %ac, %tran)</a></li>
+        <li><a href="#expressions">7. Выражения и функции</a></li>
+        <li><a href="#grammar">8. Сводная грамматика (EBNF)</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <section id="lexical">
+        <h1>Справочник входного языка CircuitSolver</h1>
+        <p>
+          Входной файл описания электрической цепи представляет собой текстовый модуль в кодировке UTF-8 (с BOM или без), UTF-16LE или UTF-16BE.
+        </p>
+
+        <h2>1. Лексическая структура</h2>
+        <ul>
+          <li><strong>Комментарии:</strong> однострочные <code>// ...</code> до конца строки и многострочные <code>/* ... */</code> (без вложенности).</li>
+          <li><strong>Переводы строк:</strong> поддерживаются <code>\n</code>, <code>\r\n</code>, одиночный <code>\r</code>, а также Unicode-разделители <code>U+0085</code> (NEL), <code>U+2028</code> (LS) и <code>U+2029</code> (PS).</li>
+          <li><strong>Идентификаторы:</strong> соответствуют стандарту Unicode (UAX #31). Начинаются с любой буквы (<code>\p{L}</code>, <code>\p{Nl}</code>) или символа подчёркивания <code>_</code> с последующим алфавитно-цифровым символом (одиночный символ <code>_</code> не допускается).</li>
+          <li><strong>Зарезервированные слова и префиксы:</strong>
+            <code>const</code>, <code>circuit</code>, <code>subcircuit</code>, <code>params</code>, <code>analyze</code>,
+            <code>%option</code>, <code>%include</code>, <code>%U</code>, <code>%I</code>, <code>%diff</code>, <code>%t</code>, <code>%gnd</code>, <code>%probe</code>, <code>%measure</code>, <code>%dc</code>, <code>%ac</code>, <code>%tran</code>, <code>%use</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="numbers">
+        <h2>2. Числа и приставки СИ</h2>
+        <p>
+          Числовой литерал записывается в десятичном формате с необязательной дробной частью и экспонентой (<code>[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?</code>), за которым без пробела может следовать суффикс приставки и/или единицы измерения СИ.
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Приставка</th>
+              <th>Множитель</th>
+              <th>Примеры записи</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>E</code>, <code>P</code>, <code>T</code>, <code>G</code></td><td>10<sup>18</sup>, 10<sup>15</sup>, 10<sup>12</sup>, 10<sup>9</sup></td><td><code>1.5GHz</code>, <code>2ГГц</code></td></tr>
+            <tr><td><code>M</code>, <code>meg</code></td><td>10<sup>6</sup></td><td><code>10MOhm</code>, <code>4.7meg</code>, <code>10МОм</code></td></tr>
+            <tr><td><code>k</code></td><td>10<sup>3</sup></td><td><code>10kOhm</code>, <code>0.4kV</code>, <code>10кОм</code></td></tr>
+            <tr><td><code>mil</code></td><td>25.4 × 10<sup>−6</sup></td><td><code>50mil</code></td></tr>
+            <tr><td><code>m</code></td><td>10<sup>−3</sup></td><td><code>100mH</code>, <code>25mA</code>, <code>100мГн</code></td></tr>
+            <tr><td><code>u</code>, <code>µ</code>, <code>мк</code></td><td>10<sup>−6</sup></td><td><code>4.7uF</code>, <code>10µF</code>, <code>4.7мкФ</code></td></tr>
+            <tr><td><code>n</code>, <code>p</code>, <code>f</code>, <code>a</code></td><td>10<sup>−9</sup>, 10<sup>−12</sup>, 10<sup>−15</sup>, 10<sup>−18</sup></td><td><code>100nF</code>, <code>8.854pF</code>, <code>15пФ</code></td></tr>
+            <tr><td>Чистая единица</td><td>10<sup>0</sup></td><td><code>220V</code>, <code>50Hz</code>, <code>10Ohm</code>, <code>220В</code>, <code>10Ом</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="directives">
+        <h2>3. Директивы <code>%option</code> и <code>%include</code></h2>
+        <p>
+          Директивы располагаются строго в начале файла (до объявлений <code>const</code>, <code>circuit</code> и <code>analyze</code>), записываются в одну строку и завершаются точкой с запятой <code>;</code>. Перевод строки внутри директивы запрещён.
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Синтаксис директивы</th>
+              <th>Аргумент и назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>%option encoding = "TAG";</code></td><td>Кодировка файла (например, <code>"UTF-8"</code>, <code>"UTF-16LE"</code>, <code>"windows-1251"</code>).</td></tr>
+            <tr><td><code>%option msg_lang = "LANG";</code></td><td>Код языка диагностики ISO 639 из 2–3 латинских букв (<code>"en"</code>, <code>"ru"</code> и др.).</td></tr>
+            <tr><td><code>%option diag_level = "LVL";</code></td><td>Минимальный уровень вывода: <code>"info"</code>, <code>"warning"</code> или <code>"error"</code>.</td></tr>
+            <tr><td><code>%option diag_error = "CAT-XXX";</code></td><td>Повышает важность указанного кода диагностики до ошибки.</td></tr>
+            <tr><td><code>%option diag_warning = "CAT-XXX";</code></td><td>Устанавливает важность кода на уровень предупреждения.</td></tr>
+            <tr><td><code>%option diag_note = "CAT-XXX";</code></td><td>Устанавливает важность кода на уровень информационного сообщения.</td></tr>
+            <tr><td><code>%option diag_suppress = "CAT-XXX";</code></td><td>Подавляет вывод указанного кода диагностики.</td></tr>
+            <tr><td><code>%option diag_fatal = "CAT-XXX";</code></td><td>Помечает код как фатальный (немедленная остановка при возникновении).</td></tr>
+            <tr><td><code>%include "путь/к/файлу.ma";</code></td><td>Подключает внешний файл схемы в текущую единицу компиляции.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="structure">
+        <h2>4. Структура файла и блоки</h2>
+        <p>
+          После списка директив файл содержит произвольную последовательность объявлений верхнего уровня: глобальных констант <code>const</code>, описаний схем <code>circuit</code> и блоков расчёта <code>analyze</code>.
+        </p>
+<pre><code>const R_base = 10Ом, K_div = 2;
+
+circuit divider {
+    params R1 = R_base, R2 = R_base * K_div;
+    // Объявления констант и ветвей схемы
+}</code></pre>
+      </section>
+
+      <section id="components">
+        <h2>5. Определение ветвей (<code>%U</code>, <code>%I</code>)</h2>
+        <p>
+          Внутри блока <code>circuit</code> ветви схемы задаются уравнениями напряжения или тока между двумя узлами (идентификатор узла или общий узел земли <code>%gnd</code>):
+        </p>
+        <ul>
+          <li><strong>Ветвь напряжения:</strong> <code>%U Имя { узел1, узел2 } = выражение_ветви;</code></li>
+          <li><strong>Ветвь тока:</strong> <code>%I Имя { узел1, узел2 } = выражение_ветви;</code></li>
+          <li><strong>Ссылки в выражениях ветвей:</strong>
+            <ul>
+              <li><code>%U</code> — собственное напряжение текущей ветви;</li>
+              <li><code>%U{узел1, узел2}</code> — разность потенциалов между указанными узлами;</li>
+              <li><code>%I</code> — собственный ток текущей ветви;</li>
+              <li><code>%I{ИмяВетви}</code> — ток указанной ветви.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="analyze">
+        <h2>6. Блок анализа (<code>%dc</code>, <code>%ac</code>, <code>%tran</code>)</h2>
+        <p>
+          Блок <code>analyze Имя { режим; params ...; %probe ...; }</code> задаёт режим моделирования, переопределяемые параметры и точки измерения:
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Режим анализа</th>
+              <th>Синтаксис и опции</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Постоянный ток</td><td><code>%dc;</code></td></tr>
+            <tr><td>Переменный ток (AC)</td><td><code>%ac;</code>, <code>%ac(rms);</code> или <code>%ac(amp);</code></td></tr>
+            <tr><td>Переходный процесс</td><td><code>%tran(t_end = ..., dt = ... [, t_start = ...] [, decimate = ...] [, method = be | trap | bdf2]);</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="expressions">
+        <h2>7. Выражения и функции</h2>
+        <ul>
+          <li><strong>Операторы (по возрастанию приоритета):</strong>
+            <code>+</code>, <code>-</code> (левоассоциативные) →
+            <code>*</code>, <code>/</code> (левоассоциативные) →
+            <code>^</code> (правоассоциативное возведение в степень) →
+            унарные <code>+</code>, <code>-</code>.
+          </li>
+          <li><strong>Специальные конструкции выражений ветвей:</strong> текущее время моделирования <code>%t</code> и производная по времени <code>%diff(выражение)</code>.</li>
+          <li><strong>Встроенные математические функции:</strong>
+            <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>cot</code>,
+            <code>asin</code>, <code>acos</code>, <code>atan</code>,
+            <code>sinh</code>, <code>cosh</code>, <code>tanh</code>,
+            <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>sqrt</code>, <code>abs</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="grammar">
+        <h2>8. Сводная грамматика (EBNF)</h2>
+<pre><code>translation_unit ::= { option_stmt | include_stmt } { top_level_item }
+top_level_item   ::= circuit_decl | const_decl | analyze_decl
+
+option_stmt      ::= "%option" option_name "=" string_literal ";"
+include_stmt     ::= "%include" string_literal ";"
+
+const_decl       ::= "const" IDENT "=" expr { "," IDENT "=" expr } ";"
+param_decl       ::= [ "params" IDENT [ "=" expr ] { "," IDENT [ "=" expr ] } ";" ]
+
+circuit_decl     ::= "circuit" IDENT "{" param_decl { const_decl | component_decl ";" } "}"
+component_decl   ::= ( "%U" | "%I" ) IDENT "{" node_ref "," node_ref "}" "=" comp_expr
+node_ref         ::= IDENT | "%gnd"
+
+analyze_decl     ::= "analyze" IDENT "{" calc_mode param_decl { const_decl | probe_decl ";" } "}"
+calc_mode        ::= "%dc" ";"
+
+                   | "%ac" [ "(" ( "rms" | "amp" ) ")" ] ";"
+                   | "%tran" "(" tran_param { "," tran_param } ")" ";"
+tran_param       ::= ( "t_end" | "dt" | "t_start" | "decimate" ) "=" expr
+
+                   | "method" "=" ( "be" | "trap" | "bdf2" )
+probe_decl       ::= "%probe" IDENT "=" comp_expr</code></pre>
+      </section>
+    </main>
+  </div>
+  <script src="js/docs.js"></script>
+</body>
+</html>
 
