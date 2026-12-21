@@ -30,7 +30,7 @@
       <div class="sidebar-title">Diagnostic Codes</div>
       <input type="search" id="tocFilter" class="sidebar-filter" placeholder="Filter codes...">
       <ul class="toc-list"><li><a href="#LEX-001"><code>LEX-001</code> Unknown file encoding '{0}' in %option enc</a></li>
-        <li><a href="#LEX-002"><code>LEX-002</code> Re-declaration of encoding '{0}' in %optio</a></li>
+        <li><a href="#LEX-002"><code>LEX-002</code> Re-declaration of '{0}' encoding in %optio</a></li>
         <li><a href="#LEX-003"><code>LEX-003</code> Re-specifying '{0}' encoding in %option en</a></li>
         <li><a href="#LEX-004"><code>LEX-004</code> Encoding conflict: '{0}' was previously sp</a></li>
         <li><a href="#LEX-005"><code>LEX-005</code> '{0}' encoding in %option encoding contrad</a></li>
@@ -50,7 +50,7 @@
         <li><a href="#SEM-001"><code>SEM-001</code> Unsupported expression result type</a></li>
         <li><a href="#SEM-002"><code>SEM-002</code> Incompatible left operand type for operati</a></li>
         <li><a href="#SEM-003"><code>SEM-003</code> Incompatible right operand type for operat</a></li>
-        <li><a href="#SEM-004"><code>SEM-004</code> Binary operation '{}' is not supported for</a></li>
+        <li><a href="#SEM-004"><code>SEM-004</code> The binary operation '{}' is not supported</a></li>
         <li><a href="#SEM-005"><code>SEM-005</code> Incompatible operand type for unary operat</a></li>
         <li><a href="#SEM-006"><code>SEM-006</code> Unary operator '{}' is not supported for t</a></li>
         <li><a href="#SEM-007"><code>SEM-007</code> Incompatible constant type for schema expr</a></li>
@@ -66,7 +66,7 @@
         <li><a href="#SEM-017"><code>SEM-017</code> Invalid reference operand: unresolved forw</a></li>
         <li><a href="#SEM-018"><code>SEM-018</code> Dynamic variables are not allowed in the p</a></li>
         <li><a href="#SEM-019"><code>SEM-019</code> A parameter cannot refer to itself or to p</a></li>
-        <li><a href="#SEM-020"><code>SEM-020</code> Component '{}' references a non-existent n</a></li>
+        <li><a href="#SEM-020"><code>SEM-020</code> Component '{}' refers to a non-existent no</a></li>
         <li><a href="#SEM-021"><code>SEM-021</code> Component '{0}' shorted to itself (node ​​</a></li>
         <li><a href="#SEM-022"><code>SEM-022</code> Overriding the identifier '{0}' of type '{</a></li>
         <li><a href="#SEM-023"><code>SEM-023</code> Undefined identifier '{}'</a></li>
@@ -217,39 +217,39 @@
         <div class="diag-body">
           <div class="diag-template">Unknown file encoding '{0}' in %option encoding directive</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ContextPreamble.hpp#L60" target="_blank" rel="noopener"><code>ContextPreamble.hpp:60</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-002" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-002" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-002" class="diag-code">[LEX-002]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
-          <div class="diag-template">Re-declaration of encoding '{0}' in %option encoding</div>
+          <div class="diag-template">Re-declaration of '{0}' encoding in %option encoding</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ContextPreamble.hpp#L63" target="_blank" rel="noopener"><code>ContextPreamble.hpp:63</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-003" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-003" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-003" class="diag-code">[LEX-003]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Re-specifying '{0}' encoding in %option encoding</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ContextPreamble.hpp#L72" target="_blank" rel="noopener"><code>ContextPreamble.hpp:72</code></a></div>
         </div>
       </article>
 
@@ -265,7 +265,7 @@
         <div class="diag-body">
           <div class="diag-template">Encoding conflict: '{0}' was previously specified, but '{1}' was specified</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ContextPreamble.hpp#L77" target="_blank" rel="noopener"><code>ContextPreamble.hpp:77</code></a></div>
         </div>
       </article>
 
@@ -281,103 +281,103 @@
         <div class="diag-body">
           <div class="diag-template">'{0}' encoding in %option encoding contradicts the BOM file header ({1})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ContextPreamble.hpp#L103" target="_blank" rel="noopener"><code>ContextPreamble.hpp:103</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-006" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-006" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-006" class="diag-code">[LEX-006]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Repeated specification of diagnostic language &quot;{}&quot; is ignored</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L420" target="_blank" rel="noopener"><code>solver.hpp:420</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-007" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-007" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-007" class="diag-code">[LEX-007]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Redefining diagnostic language from &quot;{0}&quot; to &quot;{1}&quot;</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L424" target="_blank" rel="noopener"><code>solver.hpp:424</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-008" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-008" data-cat="LEX" data-level="Note" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-008" class="diag-code">[LEX-008]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Note</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">The previous language announcement was here</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L427" target="_blank" rel="noopener"><code>solver.hpp:427</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-009" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-009" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-009" class="diag-code">[LEX-009]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">The diagnostic language &quot;{0}&quot; does not match the encoding of the current file &quot;{1}&quot;</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L440" target="_blank" rel="noopener"><code>solver.hpp:440</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-010" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-010" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-010" class="diag-code">[LEX-010]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">The diagnostic language &quot;{0}&quot; is incompatible with the source encoding &quot;{1}&quot;: symbols may be corrupted when outputting reports</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L450" target="_blank" rel="noopener"><code>solver.hpp:450</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="LEX-011" data-cat="LEX" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="LEX-011" data-cat="LEX" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#LEX-011" class="diag-code">[LEX-011]</a>
           <div class="diag-badges">
             <span class="badge">LEX</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">The %option encoding directive is ignored when parsing a string from memory</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L873" target="_blank" rel="noopener"><code>parser.tab.cpp:873</code></a></div>
         </div>
       </article>
 
@@ -393,7 +393,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid encoding name: &quot;{}&quot;</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L882" target="_blank" rel="noopener"><code>parser.tab.cpp:882</code></a></div>
         </div>
       </article>
 
@@ -409,7 +409,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid language code &quot;{}&quot;: expected ISO 639 code of 2-3 Latin letters (e.g. &quot;en&quot;, &quot;ru&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L896" target="_blank" rel="noopener"><code>parser.tab.cpp:896</code></a></div>
         </div>
       </article>
 
@@ -425,7 +425,7 @@
         <div class="diag-body">
           <div class="diag-template">Incorrect UTF-8 sequence (byte {0})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/scaner.cpp#L110" target="_blank" rel="noopener"><code>scaner.cpp:110</code></a></div>
         </div>
       </article>
 
@@ -441,7 +441,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid character '{0}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/scaner.cpp#L504" target="_blank" rel="noopener"><code>scaner.cpp:504</code></a></div>
         </div>
       </article>
 
@@ -457,7 +457,7 @@
         <div class="diag-body">
           <div class="diag-template">Unclosed multiline comment</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/scaner.cpp#L638" target="_blank" rel="noopener"><code>scaner.cpp:638</code></a></div>
         </div>
       </article>
 
@@ -473,7 +473,7 @@
         <div class="diag-body">
           <div class="diag-template">Unexpected end of file in options section</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/scaner.cpp#L688" target="_blank" rel="noopener"><code>scaner.cpp:688</code></a></div>
         </div>
       </article>
 
@@ -489,7 +489,7 @@
         <div class="diag-body">
           <div class="diag-template">Line feed is disabled in the options section</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/scaner.cpp#L706" target="_blank" rel="noopener"><code>scaner.cpp:706</code></a></div>
         </div>
       </article>
 
@@ -505,7 +505,7 @@
         <div class="diag-body">
           <div class="diag-template">Unsupported expression result type</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L147" target="_blank" rel="noopener"><code>ExprAST.hpp:147</code></a></div>
         </div>
       </article>
 
@@ -521,7 +521,7 @@
         <div class="diag-body">
           <div class="diag-template">Incompatible left operand type for operation '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L200" target="_blank" rel="noopener"><code>ExprAST.hpp:200</code></a></div>
         </div>
       </article>
 
@@ -537,7 +537,7 @@
         <div class="diag-body">
           <div class="diag-template">Incompatible right operand type for operation '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L208" target="_blank" rel="noopener"><code>ExprAST.hpp:208</code></a></div>
         </div>
       </article>
 
@@ -551,9 +551,9 @@
           </div>
         </div>
         <div class="diag-body">
-          <div class="diag-template">Binary operation '{}' is not supported for this type</div>
+          <div class="diag-template">The binary operation '{}' is not supported for this type</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L227" target="_blank" rel="noopener"><code>ExprAST.hpp:227</code></a></div>
         </div>
       </article>
 
@@ -569,7 +569,7 @@
         <div class="diag-body">
           <div class="diag-template">Incompatible operand type for unary operator '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L263" target="_blank" rel="noopener"><code>ExprAST.hpp:263</code></a></div>
         </div>
       </article>
 
@@ -585,7 +585,7 @@
         <div class="diag-body">
           <div class="diag-template">Unary operator '{}' is not supported for this type</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L278" target="_blank" rel="noopener"><code>ExprAST.hpp:278</code></a></div>
         </div>
       </article>
 
@@ -601,7 +601,7 @@
         <div class="diag-body">
           <div class="diag-template">Incompatible constant type for schema expression</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L330" target="_blank" rel="noopener"><code>ExprAST.hpp:330</code></a></div>
         </div>
       </article>
 
@@ -617,7 +617,7 @@
         <div class="diag-body">
           <div class="diag-template">Incompatible constant type '{}' for schema expression</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L369" target="_blank" rel="noopener"><code>ExprAST.hpp:369</code></a></div>
         </div>
       </article>
 
@@ -633,7 +633,7 @@
         <div class="diag-body">
           <div class="diag-template">Unsupported constant type '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L404" target="_blank" rel="noopener"><code>ExprAST.hpp:404</code></a></div>
         </div>
       </article>
 
@@ -649,7 +649,7 @@
         <div class="diag-body">
           <div class="diag-template">Unary '-' operation is not supported for this type</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L613" target="_blank" rel="noopener"><code>ExprAST.hpp:613</code></a></div>
         </div>
       </article>
 
@@ -665,7 +665,7 @@
         <div class="diag-body">
           <div class="diag-template">Unary '+' operation is not supported for this type</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L639" target="_blank" rel="noopener"><code>ExprAST.hpp:639</code></a></div>
         </div>
       </article>
 
@@ -681,7 +681,7 @@
         <div class="diag-body">
           <div class="diag-template">Incompatible function argument type</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L693" target="_blank" rel="noopener"><code>ExprAST.hpp:693</code></a></div>
         </div>
       </article>
 
@@ -697,7 +697,7 @@
         <div class="diag-body">
           <div class="diag-template">The '{}' function is only applicable to real numbers</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L734" target="_blank" rel="noopener"><code>ExprAST.hpp:734</code></a></div>
         </div>
       </article>
 
@@ -713,7 +713,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid time differentiation operator '%diff'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L772" target="_blank" rel="noopener"><code>ExprAST.hpp:772</code></a></div>
         </div>
       </article>
 
@@ -729,7 +729,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid time operand &quot;%t&quot;</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L793" target="_blank" rel="noopener"><code>ExprAST.hpp:793</code></a></div>
         </div>
       </article>
 
@@ -745,7 +745,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid operand reference to {}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L841" target="_blank" rel="noopener"><code>ExprAST.hpp:841</code></a></div>
         </div>
       </article>
 
@@ -761,7 +761,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid reference operand: unresolved forward reference</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L856" target="_blank" rel="noopener"><code>ExprAST.hpp:856</code></a></div>
         </div>
       </article>
 
@@ -777,7 +777,7 @@
         <div class="diag-body">
           <div class="diag-template">Dynamic variables are not allowed in the parameter expression (%t, %U, %I)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L209" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:209</code></a></div>
         </div>
       </article>
 
@@ -793,7 +793,7 @@
         <div class="diag-body">
           <div class="diag-template">A parameter cannot refer to itself or to parameters declared below</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L214" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:214</code></a></div>
         </div>
       </article>
 
@@ -807,25 +807,25 @@
           </div>
         </div>
         <div class="diag-body">
-          <div class="diag-template">Component '{}' references a non-existent node</div>
+          <div class="diag-template">Component '{}' refers to a non-existent node</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompiledCircuit.hpp#L360" target="_blank" rel="noopener"><code>CompiledCircuit.hpp:360</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SEM-021" data-cat="SEM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SEM-021" data-cat="SEM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SEM-021" class="diag-code">[SEM-021]</a>
           <div class="diag-badges">
             <span class="badge">SEM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Component '{0}' shorted to itself (node ​​{1})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompiledCircuit.hpp#L365" target="_blank" rel="noopener"><code>CompiledCircuit.hpp:365</code></a></div>
         </div>
       </article>
 
@@ -841,7 +841,7 @@
         <div class="diag-body">
           <div class="diag-template">Overriding the identifier '{0}' of type '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L368" target="_blank" rel="noopener"><code>solver.hpp:368</code></a></div>
         </div>
       </article>
 
@@ -857,7 +857,7 @@
         <div class="diag-body">
           <div class="diag-template">Undefined identifier '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L604" target="_blank" rel="noopener"><code>solver.hpp:604</code></a></div>
         </div>
       </article>
 
@@ -873,7 +873,7 @@
         <div class="diag-body">
           <div class="diag-template">Unclosed scope '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L856" target="_blank" rel="noopener"><code>solver.hpp:856</code></a></div>
         </div>
       </article>
 
@@ -889,23 +889,23 @@
         <div class="diag-body">
           <div class="diag-template">Invalid identifier '{0}' of type '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1062" target="_blank" rel="noopener"><code>solver.hpp:1062</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SEM-026" data-cat="SEM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SEM-026" data-cat="SEM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SEM-026" class="diag-code">[SEM-026]</a>
           <div class="diag-badges">
             <span class="badge">SEM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Unused parameter '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1114" target="_blank" rel="noopener"><code>solver.hpp:1114</code></a></div>
         </div>
       </article>
 
@@ -921,7 +921,7 @@
         <div class="diag-body">
           <div class="diag-template">Undeclared component identifier '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1241" target="_blank" rel="noopener"><code>solver.hpp:1241</code></a></div>
         </div>
       </article>
 
@@ -937,7 +937,7 @@
         <div class="diag-body">
           <div class="diag-template">Undeclared node identifier '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1270" target="_blank" rel="noopener"><code>solver.hpp:1270</code></a></div>
         </div>
       </article>
 
@@ -953,7 +953,7 @@
         <div class="diag-body">
           <div class="diag-template">The '{}' parameter in the %tran directive is specified again</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1644" target="_blank" rel="noopener"><code>solver.hpp:1644</code></a></div>
         </div>
       </article>
 
@@ -969,7 +969,7 @@
         <div class="diag-body">
           <div class="diag-template">Parameter '{}' must be a constant expression (cannot depend on %t or .param)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1664" target="_blank" rel="noopener"><code>solver.hpp:1664</code></a></div>
         </div>
       </article>
 
@@ -985,7 +985,7 @@
         <div class="diag-body">
           <div class="diag-template">Parameter '{}' expects a numeric value, but the result is a boolean or string expression</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1672" target="_blank" rel="noopener"><code>solver.hpp:1672</code></a></div>
         </div>
       </article>
 
@@ -1001,7 +1001,7 @@
         <div class="diag-body">
           <div class="diag-template">'{}' parameter cannot be NaN</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1679" target="_blank" rel="noopener"><code>solver.hpp:1679</code></a></div>
         </div>
       </article>
 
@@ -1017,7 +1017,7 @@
         <div class="diag-body">
           <div class="diag-template">Parameter '{}' must be a finite number</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1684" target="_blank" rel="noopener"><code>solver.hpp:1684</code></a></div>
         </div>
       </article>
 
@@ -1033,7 +1033,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid constant type in parameter '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1692" target="_blank" rel="noopener"><code>solver.hpp:1692</code></a></div>
         </div>
       </article>
 
@@ -1049,7 +1049,7 @@
         <div class="diag-body">
           <div class="diag-template">In DC or AC mode, parameter %t is not valid</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1740" target="_blank" rel="noopener"><code>solver.hpp:1740</code></a></div>
         </div>
       </article>
 
@@ -1065,7 +1065,7 @@
         <div class="diag-body">
           <div class="diag-template">The use of implicit references to the current %I in an expression is not allowed</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1747" target="_blank" rel="noopener"><code>solver.hpp:1747</code></a></div>
         </div>
       </article>
 
@@ -1081,7 +1081,7 @@
         <div class="diag-body">
           <div class="diag-template">Expected schema component '{0}' of type '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1759" target="_blank" rel="noopener"><code>solver.hpp:1759</code></a></div>
         </div>
       </article>
 
@@ -1097,7 +1097,7 @@
         <div class="diag-body">
           <div class="diag-template">Undefined component identifier '{0}' in schema '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1762" target="_blank" rel="noopener"><code>solver.hpp:1762</code></a></div>
         </div>
       </article>
 
@@ -1113,7 +1113,7 @@
         <div class="diag-body">
           <div class="diag-template">Implicit references to %U voltage in expressions are not allowed.</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1769" target="_blank" rel="noopener"><code>solver.hpp:1769</code></a></div>
         </div>
       </article>
 
@@ -1129,7 +1129,7 @@
         <div class="diag-body">
           <div class="diag-template">Expected schema node, '{0}' of type '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1781" target="_blank" rel="noopener"><code>solver.hpp:1781</code></a></div>
         </div>
       </article>
 
@@ -1145,23 +1145,23 @@
         <div class="diag-body">
           <div class="diag-template">Undefined node identifier '{0}' in schema '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1784" target="_blank" rel="noopener"><code>solver.hpp:1784</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SEM-042" data-cat="SEM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SEM-042" data-cat="SEM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SEM-042" class="diag-code">[SEM-042]</a>
           <div class="diag-badges">
             <span class="badge">SEM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Reference to unused parameter '{0}':'{1}', value will be ignored</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1809" target="_blank" rel="noopener"><code>solver.hpp:1809</code></a></div>
         </div>
       </article>
 
@@ -1177,7 +1177,7 @@
         <div class="diag-body">
           <div class="diag-template">Expected schema parameter, '{0}' of type '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1815" target="_blank" rel="noopener"><code>solver.hpp:1815</code></a></div>
         </div>
       </article>
 
@@ -1193,7 +1193,7 @@
         <div class="diag-body">
           <div class="diag-template">Undefined identifier '{0}' in schema '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1818" target="_blank" rel="noopener"><code>solver.hpp:1818</code></a></div>
         </div>
       </article>
 
@@ -1209,7 +1209,7 @@
         <div class="diag-body">
           <div class="diag-template">The %tran directive does not contain the required parameter 't_end'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1887" target="_blank" rel="noopener"><code>solver.hpp:1887</code></a></div>
         </div>
       </article>
 
@@ -1225,7 +1225,7 @@
         <div class="diag-body">
           <div class="diag-template">The %tran directive does not contain the required parameter 'dt'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1891" target="_blank" rel="noopener"><code>solver.hpp:1891</code></a></div>
         </div>
       </article>
 
@@ -1241,7 +1241,7 @@
         <div class="diag-body">
           <div class="diag-template">'decimate' parameter must be an integer &gt;= 1 (received {})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1914" target="_blank" rel="noopener"><code>solver.hpp:1914</code></a></div>
         </div>
       </article>
 
@@ -1257,7 +1257,7 @@
         <div class="diag-body">
           <div class="diag-template">The integration step 'dt' must be strictly greater than 0</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1929" target="_blank" rel="noopener"><code>solver.hpp:1929</code></a></div>
         </div>
       </article>
 
@@ -1273,7 +1273,7 @@
         <div class="diag-body">
           <div class="diag-template">End time 't_end' ({0}) must be greater than 't_start' ({1})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1934" target="_blank" rel="noopener"><code>solver.hpp:1934</code></a></div>
         </div>
       </article>
 
@@ -1289,7 +1289,7 @@
         <div class="diag-body">
           <div class="diag-template">Identifier '{0}' is not a circuit (expected type 'circuit', got '{1}')</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1981" target="_blank" rel="noopener"><code>solver.hpp:1981</code></a></div>
         </div>
       </article>
 
@@ -1305,7 +1305,7 @@
         <div class="diag-body">
           <div class="diag-template">Undeclared identifier '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1985" target="_blank" rel="noopener"><code>solver.hpp:1985</code></a></div>
         </div>
       </article>
 
@@ -1321,7 +1321,7 @@
         <div class="diag-body">
           <div class="diag-template">Expression cannot be evaluated: contains unevaluated parameters</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L130" target="_blank" rel="noopener"><code>CompExpression.hpp:130</code></a></div>
         </div>
       </article>
 
@@ -1337,7 +1337,7 @@
         <div class="diag-body">
           <div class="diag-template">When restoring the AST, the ExprId symbol was not found in either operands_id or opaque_nodes.</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L909" target="_blank" rel="noopener"><code>CompExpression.hpp:909</code></a></div>
         </div>
       </article>
 
@@ -1353,7 +1353,7 @@
         <div class="diag-body">
           <div class="diag-template">Expecting a polynomial element at the root when restoring AST</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L918" target="_blank" rel="noopener"><code>CompExpression.hpp:918</code></a></div>
         </div>
       </article>
 
@@ -1369,7 +1369,7 @@
         <div class="diag-body">
           <div class="diag-template">CompExpression::compile: encountered an unexpanded %diff operator</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L1457" target="_blank" rel="noopener"><code>CompExpression.hpp:1457</code></a></div>
         </div>
       </article>
 
@@ -1385,39 +1385,39 @@
         <div class="diag-body">
           <div class="diag-template">Non-linear expression for the component: {0} = {1}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L1130" target="_blank" rel="noopener"><code>solver.hpp:1130</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-006" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-006" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-006" class="diag-code">[SIM-006]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">A nonlinear dependence on the circuit variables in the function was discovered</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L97" target="_blank" rel="noopener"><code>linearize.hpp:97</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-007" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-007" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-007" class="diag-code">[SIM-007]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear dependence in a function</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L103" target="_blank" rel="noopener"><code>linearize.hpp:103</code></a></div>
         </div>
       </article>
 
@@ -1433,119 +1433,119 @@
         <div class="diag-body">
           <div class="diag-template">Maximum allowed derivative order exceeded ({})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L113" target="_blank" rel="noopener"><code>linearize.hpp:113</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-009" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-009" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-009" class="diag-code">[SIM-009]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear product with %diff operator</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L120" target="_blank" rel="noopener"><code>linearize.hpp:120</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-010" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-010" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-010" class="diag-code">[SIM-010]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear parametric time dependence %t</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L148" target="_blank" rel="noopener"><code>linearize.hpp:148</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-011" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-011" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-011" class="diag-code">[SIM-011]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear voltage dependence {}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L268" target="_blank" rel="noopener"><code>linearize.hpp:268</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-012" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-012" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-012" class="diag-code">[SIM-012]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear current dependence {}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L282" target="_blank" rel="noopener"><code>linearize.hpp:282</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-013" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-013" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-013" class="diag-code">[SIM-013]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear dependence on circuit variables detected in function '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L331" target="_blank" rel="noopener"><code>linearize.hpp:331</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-014" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-014" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-014" class="diag-code">[SIM-014]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Nonlinear dependence</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L414" target="_blank" rel="noopener"><code>linearize.hpp:414</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-015" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-015" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-015" class="diag-code">[SIM-015]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">The expression is parametric dependent on %t</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L424" target="_blank" rel="noopener"><code>linearize.hpp:424</code></a></div>
         </div>
       </article>
 
@@ -1561,7 +1561,7 @@
         <div class="diag-body">
           <div class="diag-template">Degenerate equation of the component '{}': the tautology 0 = 0 is obtained</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L458" target="_blank" rel="noopener"><code>linearize.hpp:458</code></a></div>
         </div>
       </article>
 
@@ -1577,23 +1577,23 @@
         <div class="diag-body">
           <div class="diag-template">Inconsistent component equation '{0}': {1} = 0</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L462" target="_blank" rel="noopener"><code>linearize.hpp:462</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-018" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-018" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-018" class="diag-code">[SIM-018]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Closed voltage reference {} set to 0</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/linearize.hpp#L528" target="_blank" rel="noopener"><code>linearize.hpp:528</code></a></div>
         </div>
       </article>
 
@@ -1609,7 +1609,7 @@
         <div class="diag-body">
           <div class="diag-template">Invalid value (NaN) detected in branch source</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L397" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:397</code></a></div>
         </div>
       </article>
 
@@ -1625,7 +1625,7 @@
         <div class="diag-body">
           <div class="diag-template">An incorrect value (NaN) was detected in the voltage coefficient</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L406" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:406</code></a></div>
         </div>
       </article>
 
@@ -1641,7 +1641,7 @@
         <div class="diag-body">
           <div class="diag-template">Incorrect value (NaN) detected in current coefficient</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L416" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:416</code></a></div>
         </div>
       </article>
 
@@ -1657,7 +1657,7 @@
         <div class="diag-body">
           <div class="diag-template">Current dependence on ideal voltage source or short circuit is not supported</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L561" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:561</code></a></div>
         </div>
       </article>
 
@@ -1673,7 +1673,7 @@
         <div class="diag-body">
           <div class="diag-template">Degenerate algebraic current loop (loop coefficient equal to 1)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L583" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:583</code></a></div>
         </div>
       </article>
 
@@ -1689,7 +1689,7 @@
         <div class="diag-body">
           <div class="diag-template">Broken ideal current source (branch current cannot close)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L649" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:649</code></a></div>
         </div>
       </article>
 
@@ -1705,23 +1705,23 @@
         <div class="diag-body">
           <div class="diag-template">Ideal voltage source short-circuited</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L731" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:731</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-026" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-026" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-026" class="diag-code">[SIM-026]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Closed loop or parallel voltage sources detected</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L772" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:772</code></a></div>
         </div>
       </article>
 
@@ -1737,7 +1737,7 @@
         <div class="diag-body">
           <div class="diag-template">No free matrix row found for voltage source equation</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L833" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:833</code></a></div>
         </div>
       </article>
 
@@ -1753,7 +1753,7 @@
         <div class="diag-body">
           <div class="diag-template">Singular circuit matrix (LU decomposition error)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L853" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:853</code></a></div>
         </div>
       </article>
 
@@ -1769,7 +1769,7 @@
         <div class="diag-body">
           <div class="diag-template">Error when solving a system of linear equations</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L858" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:858</code></a></div>
         </div>
       </article>
 
@@ -1785,23 +1785,23 @@
         <div class="diag-body">
           <div class="diag-template">Factorization error of the conductivity submatrix of the SC supernode</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L1155" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:1155</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SIM-031" data-cat="SIM" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SIM-031" data-cat="SIM" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SIM-031" class="diag-code">[SIM-031]</a>
           <div class="diag-badges">
             <span class="badge">SIM</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">The current balance error (Kirchhoff's 1st law) in the node has been exceeded</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L1191" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:1191</code></a></div>
         </div>
       </article>
 
@@ -1817,7 +1817,7 @@
         <div class="diag-body">
           <div class="diag-template">Syntax error: unexpected token {0}, expected: {1}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L134" target="_blank" rel="noopener"><code>parser.tab.cpp:134</code></a></div>
         </div>
       </article>
 
@@ -1833,7 +1833,7 @@
         <div class="diag-body">
           <div class="diag-template">Syntax error: unexpected token {0}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L137" target="_blank" rel="noopener"><code>parser.tab.cpp:137</code></a></div>
         </div>
       </article>
 
@@ -1849,7 +1849,7 @@
         <div class="diag-body">
           <div class="diag-template">Syntax error, expected: {0}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L140" target="_blank" rel="noopener"><code>parser.tab.cpp:140</code></a></div>
         </div>
       </article>
 
@@ -1865,7 +1865,7 @@
         <div class="diag-body">
           <div class="diag-template">Syntax error</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L143" target="_blank" rel="noopener"><code>parser.tab.cpp:143</code></a></div>
         </div>
       </article>
 
@@ -1881,103 +1881,103 @@
         <div class="diag-body">
           <div class="diag-template">Invalid number of arguments for {}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L1186" target="_blank" rel="noopener"><code>parser.tab.cpp:1186</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYN-006" data-cat="SYN" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYN-006" data-cat="SYN" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYN-006" class="diag-code">[SYN-006]</a>
           <div class="diag-badges">
             <span class="badge">SYN</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Unknown diagnostic level &quot;{0}&quot; in %option diag_level (expecting &quot;info&quot;, &quot;warning&quot; or &quot;error&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L911" target="_blank" rel="noopener"><code>parser.tab.cpp:911</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYN-007" data-cat="SYN" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYN-007" data-cat="SYN" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYN-007" class="diag-code">[SYN-007]</a>
           <div class="diag-badges">
             <span class="badge">SYN</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Incorrect diagnostic code &quot;{0}&quot; in %option diag_error (expected format &quot;CAT-XXX&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L920" target="_blank" rel="noopener"><code>parser.tab.cpp:920</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYN-008" data-cat="SYN" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYN-008" data-cat="SYN" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYN-008" class="diag-code">[SYN-008]</a>
           <div class="diag-badges">
             <span class="badge">SYN</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Incorrect diagnostic code &quot;{0}&quot; in %option diag_warning (expected format &quot;CAT-XXX&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L929" target="_blank" rel="noopener"><code>parser.tab.cpp:929</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYN-009" data-cat="SYN" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYN-009" data-cat="SYN" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYN-009" class="diag-code">[SYN-009]</a>
           <div class="diag-badges">
             <span class="badge">SYN</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Incorrect diagnostic code &quot;{0}&quot; in %option diag_note (expected format &quot;CAT-XXX&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L938" target="_blank" rel="noopener"><code>parser.tab.cpp:938</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYN-010" data-cat="SYN" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYN-010" data-cat="SYN" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYN-010" class="diag-code">[SYN-010]</a>
           <div class="diag-badges">
             <span class="badge">SYN</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Incorrect diagnostic code &quot;{0}&quot; in %option diag_suppress (expected format &quot;CAT-XXX&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L947" target="_blank" rel="noopener"><code>parser.tab.cpp:947</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYN-011" data-cat="SYN" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYN-011" data-cat="SYN" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYN-011" class="diag-code">[SYN-011]</a>
           <div class="diag-badges">
             <span class="badge">SYN</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Incorrect diagnostic code &quot;{0}&quot; in %option diag_fatal (expected format &quot;CAT-XXX&quot;)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/parser.tab.cpp#L956" target="_blank" rel="noopener"><code>parser.tab.cpp:956</code></a></div>
         </div>
       </article>
 
@@ -1993,7 +1993,7 @@
         <div class="diag-body">
           <div class="diag-template">Null pointer in CurrentRefElem</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ExprAST.hpp#L816" target="_blank" rel="noopener"><code>ExprAST.hpp:816</code></a></div>
         </div>
       </article>
 
@@ -2009,7 +2009,7 @@
         <div class="diag-body">
           <div class="diag-template">Specifying nodes from different schemas</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ParserDefini.hpp#L253" target="_blank" rel="noopener"><code>ParserDefini.hpp:253</code></a></div>
         </div>
       </article>
 
@@ -2025,7 +2025,7 @@
         <div class="diag-body">
           <div class="diag-template">Root Scope already exists</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ParserDefini.hpp#L609" target="_blank" rel="noopener"><code>ParserDefini.hpp:609</code></a></div>
         </div>
       </article>
 
@@ -2041,7 +2041,7 @@
         <div class="diag-body">
           <div class="diag-template">InputRegistry: null element pointer passed</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L49" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:49</code></a></div>
         </div>
       </article>
 
@@ -2057,7 +2057,7 @@
         <div class="diag-body">
           <div class="diag-template">InputRegistry: unsupported operand type for compilation in VM</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L97" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:97</code></a></div>
         </div>
       </article>
 
@@ -2073,7 +2073,7 @@
         <div class="diag-body">
           <div class="diag-template">ByteCodeCompiler: Stack imbalance after expression compilation</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L135" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:135</code></a></div>
         </div>
       </article>
 
@@ -2089,7 +2089,7 @@
         <div class="diag-body">
           <div class="diag-template">ByteCodeCompiler: empty stack during unary operation</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L248" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:248</code></a></div>
         </div>
       </article>
 
@@ -2105,7 +2105,7 @@
         <div class="diag-body">
           <div class="diag-template">ByteCodeCompiler: not enough operands for binary operation</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L255" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:255</code></a></div>
         </div>
       </article>
 
@@ -2121,7 +2121,7 @@
         <div class="diag-body">
           <div class="diag-template">ByteCodeCompiler: empty stack with PowInt</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L263" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:263</code></a></div>
         </div>
       </article>
 
@@ -2137,7 +2137,7 @@
         <div class="diag-body">
           <div class="diag-template">ByteCodeCompiler: empty stack when calling function</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/ByteCodeCompiler.hpp#L271" target="_blank" rel="noopener"><code>ByteCodeCompiler.hpp:271</code></a></div>
         </div>
       </article>
 
@@ -2153,7 +2153,7 @@
         <div class="diag-body">
           <div class="diag-template">CompExpression root node cannot be null</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L1022" target="_blank" rel="noopener"><code>CompExpression.hpp:1022</code></a></div>
         </div>
       </article>
 
@@ -2171,7 +2171,7 @@
           <div class="diag-section-label">Summary</div><p>Example2</p><div class="diag-section-label">Cause</div><p>Example1</p><div class="diag-section-label">How to Fix</div><p>Example1</p><div class="diag-section-label">Example</div><pre><code>// Example 1
 /* Example 2 */
 const Пример1 = 10;</code></pre>
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L1030" target="_blank" rel="noopener"><code>CompExpression.hpp:1030</code></a></div>
         </div>
       </article>
 
@@ -2187,7 +2187,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">A pointer to a function element cannot be null</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CompExpression.hpp#L1067" target="_blank" rel="noopener"><code>CompExpression.hpp:1067</code></a></div>
         </div>
       </article>
 
@@ -2203,55 +2203,55 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Could not open include file '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L255" target="_blank" rel="noopener"><code>solver.hpp:255</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYS-015" data-cat="SYS" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYS-015" data-cat="SYS" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYS-015" class="diag-code">[SYS-015]</a>
           <div class="diag-badges">
             <span class="badge">SYS</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">There is no suffix dictionary for '{}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L313" target="_blank" rel="noopener"><code>solver.hpp:313</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYS-016" data-cat="SYS" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYS-016" data-cat="SYS" data-level="Note" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYS-016" class="diag-code">[SYS-016]</a>
           <div class="diag-badges">
             <span class="badge">SYS</span>
-            <span class="badge">Error</span>
+            <span class="badge">Note</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Read included file: &quot;{0}&quot; (encoding: {1})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L317" target="_blank" rel="noopener"><code>solver.hpp:317</code></a></div>
         </div>
       </article>
 
-      <article class="diag-card" id="SYS-017" data-cat="SYS" data-level="Error" data-has-doc="0">
+      <article class="diag-card" id="SYS-017" data-cat="SYS" data-level="Warning" data-has-doc="0">
         <div class="diag-header">
           <a href="#SYS-017" class="diag-code">[SYS-017]</a>
           <div class="diag-badges">
             <span class="badge">SYS</span>
-            <span class="badge">Error</span>
+            <span class="badge">Warning</span>
             
           </div>
         </div>
         <div class="diag-body">
           <div class="diag-template">Dictionary for ISO 639 language &quot;{}&quot; not found, using &quot;en&quot;</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L407" target="_blank" rel="noopener"><code>solver.hpp:407</code></a></div>
         </div>
       </article>
 
@@ -2267,7 +2267,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Parsing logic violation</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/SolverScope.hpp#L39" target="_blank" rel="noopener"><code>SolverScope.hpp:39</code></a></div>
         </div>
       </article>
 
@@ -2283,7 +2283,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Element name cannot be empty</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/GlobalScopeSystem.hpp#L73" target="_blank" rel="noopener"><code>GlobalScopeSystem.hpp:73</code></a></div>
         </div>
       </article>
 
@@ -2299,7 +2299,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">The element name '{0}' cannot contain the service character '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/GlobalScopeSystem.hpp#L77" target="_blank" rel="noopener"><code>GlobalScopeSystem.hpp:77</code></a></div>
         </div>
       </article>
 
@@ -2315,7 +2315,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Root Scope '{}' already exists</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/GlobalScopeSystem.hpp#L259" target="_blank" rel="noopener"><code>GlobalScopeSystem.hpp:259</code></a></div>
         </div>
       </article>
 
@@ -2331,7 +2331,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Cannot add nullptr</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/GlobalScopeSystem.hpp#L279" target="_blank" rel="noopener"><code>GlobalScopeSystem.hpp:279</code></a></div>
         </div>
       </article>
 
@@ -2347,7 +2347,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">The element '{0}' cannot be placed within a scope of type '{1}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/GlobalScopeSystem.hpp#L284" target="_blank" rel="noopener"><code>GlobalScopeSystem.hpp:284</code></a></div>
         </div>
       </article>
 
@@ -2363,7 +2363,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Duplicate identifier '{0}' in {1} '{2}'</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/GlobalScopeSystem.hpp#L294" target="_blank" rel="noopener"><code>GlobalScopeSystem.hpp:294</code></a></div>
         </div>
       </article>
 
@@ -2379,7 +2379,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">POD type deserialization error: Incorrect byte size</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/HashTable.hpp#L54" target="_blank" rel="noopener"><code>HashTable.hpp:54</code></a></div>
         </div>
       </article>
 
@@ -2395,7 +2395,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">The iterator is not tied to the table</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/HashTable.hpp#L169" target="_blank" rel="noopener"><code>HashTable.hpp:169</code></a></div>
         </div>
       </article>
 
@@ -2411,7 +2411,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Failed to open file for writing</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/HashTable.hpp#L280" target="_blank" rel="noopener"><code>HashTable.hpp:280</code></a></div>
         </div>
       </article>
 
@@ -2427,7 +2427,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Failed to open file for reading</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/HashTable.hpp#L309" target="_blank" rel="noopener"><code>HashTable.hpp:309</code></a></div>
         </div>
       </article>
 
@@ -2443,7 +2443,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Branch node index is out of range</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L230" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:230</code></a></div>
         </div>
       </article>
 
@@ -2459,7 +2459,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Component index is out of range when updating</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L389" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:389</code></a></div>
         </div>
       </article>
 
@@ -2475,7 +2475,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Branch node index is out of range when updating</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L393" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:393</code></a></div>
         </div>
       </article>
 
@@ -2491,7 +2491,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">The voltage dependency node index is out of range</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L402" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:402</code></a></div>
         </div>
       </article>
 
@@ -2507,7 +2507,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Current branch index is out of range</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/LowLevelSolver.hpp#L412" target="_blank" rel="noopener"><code>LowLevelSolver.hpp:412</code></a></div>
         </div>
       </article>
 
@@ -2523,7 +2523,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Error limit reached ({0}), parsing aborted</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/Diagnostics.hpp#L474" target="_blank" rel="noopener"><code>Diagnostics.hpp:474</code></a></div>
         </div>
       </article>
 
@@ -2539,7 +2539,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Fatal error: {0}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L836" target="_blank" rel="noopener"><code>solver.hpp:836</code></a></div>
         </div>
       </article>
 
@@ -2555,7 +2555,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Unknown fatal error</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L840" target="_blank" rel="noopener"><code>solver.hpp:840</code></a></div>
         </div>
       </article>
 
@@ -2571,7 +2571,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">C++ internal error: {0}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L74" target="_blank" rel="noopener"><code>CircuitSolver.cpp:74</code></a></div>
         </div>
       </article>
 
@@ -2587,7 +2587,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Unknown C++ internal error</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L77" target="_blank" rel="noopener"><code>CircuitSolver.cpp:77</code></a></div>
         </div>
       </article>
 
@@ -2603,7 +2603,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Null handle or pointer passed</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L82" target="_blank" rel="noopener"><code>CircuitSolver.cpp:82</code></a></div>
         </div>
       </article>
 
@@ -2619,7 +2619,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Unknown calculator type passed</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L154" target="_blank" rel="noopener"><code>CircuitSolver.cpp:154</code></a></div>
         </div>
       </article>
 
@@ -2635,7 +2635,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Error creating solver</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L172" target="_blank" rel="noopener"><code>CircuitSolver.cpp:172</code></a></div>
         </div>
       </article>
 
@@ -2651,7 +2651,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Unsupported or not found language code: {0}</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L218" target="_blank" rel="noopener"><code>CircuitSolver.cpp:218</code></a></div>
         </div>
       </article>
 
@@ -2667,7 +2667,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">The error limit cannot be negative ({0})</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L229" target="_blank" rel="noopener"><code>CircuitSolver.cpp:229</code></a></div>
         </div>
       </article>
 
@@ -2683,7 +2683,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">Invalid handle (garbage or already deleted)</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/CircuitSolver.cpp#L257" target="_blank" rel="noopener"><code>CircuitSolver.cpp:257</code></a></div>
         </div>
       </article>
 
@@ -2699,7 +2699,7 @@ const Пример1 = 10;</code></pre>
         <div class="diag-body">
           <div class="diag-template">nitial_encoding_ is not initialized when makeSessionLanguageGuard() is called</div>
           
-          
+          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">Source location: <a href="https://github.com/blob/main/solver.hpp#L735" target="_blank" rel="noopener"><code>solver.hpp:735</code></a></div>
         </div>
       </article>
     </main>
