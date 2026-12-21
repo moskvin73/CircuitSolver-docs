@@ -1,1 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitSolver — Документация</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span>CircuitSolver</span>
+        <span class="brand-badge">v0.1.0 Docs</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Обзор</a>
+        <a href="language.html">Входной язык</a>
+        <a href="errors_ru.html">Коды ошибок</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <a href="index.html" class="active">RU</a>
+          <a href="index.en.html">EN</a>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <button type="button" class="btn" id="themeToggle">🌙 Тёмная</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Содержание</div>
+      <input type="search" id="tocFilter" class="sidebar-filter" placeholder="Фильтр разделов...">
+      <ul class="toc-list">
+        <li><a href="#overview">1. Назначение библиотеки</a></li>
+        <li><a href="#features">2. Ключевые возможности</a></li>
+        <li><a href="#quick-start">3. Быстрый старт на входном языке</a></li>
+        <li><a href="#c-api">4. Подключение через C API</a></li>
+        <li><a href="#sections">5. Разделы документации</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <section id="overview">
+        <h1>Документация CircuitSolver</h1>
+        <p>
+          <strong>CircuitSolver</strong> — кроссплатформенная высокопроизводительная библиотека на C++20 (Windows <code>.dll</code> / GNU/Linux <code>.so</code>) для символьно-численного моделирования и расчёта линейных и нелинейных электрических цепей.
+        </p>
+        <div class="callout">
+          Исходный код библиотеки распространяется под лицензией MIT и доступен в репозитории
+          <a href="https://github.com" target="_blank" rel="noopener">https://github.com</a>.
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>2. Ключевые возможности</h2>
+        <ul>
+          <li><strong>Декларативный входной язык схем:</strong> описание ветвей через определяющие уравнения (<code>%U</code>, <code>%I</code>), дифференциальные и интегральные операторы (<code>%diff</code>, <code>%int</code>), иерархические подсхемы <code>subckt</code> и параметрические выражения.</li>
+          <li><strong>Поддержка единиц СИ и национальных суффиксов:</strong> распознавание приставок и единиц измерения на английском и локальном языках (например, <code>220В</code>, <code>10кОм</code>, <code>4.7мкФ</code>, <code>100mH</code>).</li>
+          <li><strong>Юникод и автоопределение кодировок:</strong> поддержка UTF-8 (с BOM и без), UTF-16LE и UTF-16BE, а также кириллических и латинских идентификаторов.</li>
+          <li><strong>Детализированная система диагностики:</strong> коды ошибок формата <code>[CAT-XXX]</code> с указанием файла, строки и диапазона столбцов, управляемыми уровнями важности и локализацией сообщений.</li>
+        </ul>
+      </section>
+
+      <section id="quick-start">
+        <h2>3. Быстрый старт на входном языке</h2>
+        <p>Пример описания трёхфазной цепи с несимметричной нагрузкой и расчёта на промышленной частоте:</p>
+<pre><code>%option ru_suffixes;
+
+const w_50 = 2 * pi * 50Hz;
+
+circuit three_phase_demo {
+    params
+        U_line   = 380V,
+        U_phase  = U_line / sqrt(3),
+        Ra       = 10Ом,
+        Rb       = 20Ом,
+        Rc       = 40Ом;
+    // Определение источников и ветвей цепи
+}</code></pre>
+      </section>
+
+      <section id="c-api">
+        <h2>4. Подключение через C API</h2>
+        <p>
+          Библиотека экспортирует C-совместимый интерфейс (<code>CircuitSolver.h</code>), позволяющий подключать решатель из C, C++, C#, Python и других языков:
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Функция C API</th>
+              <th>Назначение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CreateSolver(int type)</code></td>
+              <td>Создаёт экземпляр решателя (<code>SOLVER_REAL</code> или <code>SOLVER_COMPLEX</code>).</td>
+            </tr>
+            <tr>
+              <td><code>CalculateCircuit(handle, netlist)</code></td>
+              <td>Компилирует описание схемы и выполняет расчёт.</td>
+            </tr>
+            <tr>
+              <td><code>GetResult(handle, buf, &amp;size)</code></td>
+              <td>Возвращает результаты расчёта токов, напряжений и измерений.</td>
+            </tr>
+            <tr>
+              <td><code>GetSolverDiagnostics(handle, buf, &amp;size)</code></td>
+              <td>Возвращает полный отчёт предупреждений и ошибок диагностики.</td>
+            </tr>
+            <tr>
+              <td><code>SetDllLanguage(const char* lang)</code></td>
+              <td>Переключает язык сообщений диагностики (<code>"en"</code>, <code>"ru"</code> и др.).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sections">
+        <h2>5. Разделы документации</h2>
+        <ul>
+          <li><a href="language.html"><strong>Справочник входного языка</strong></a> — синтаксис файлов схем, директивы <code>%option</code> и <code>%include</code>, числа с приставками СИ, кодировки и комментарии.</li>
+          <li><a href="errors_ru.html"><strong>Справочник кодов диагностики [CAT-XXX]</strong></a> — полный перечень ошибок и предупреждений лексера, парсера, семантического анализатора и решателя с примерами исправления.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="js/docs.js"></script>
+</body>
+</html>
 
