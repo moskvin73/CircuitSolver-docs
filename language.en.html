@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitSolver — Input Language Reference</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/docs.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.en.html" class="brand">
+        <span>CircuitSolver</span>
+        <span class="brand-badge">v0.1.0 Docs</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.en.html">Overview</a>
+        <a href="language.en.html" class="active">Input Language</a>
+        <a href="errors_en.html">Error Codes</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <a href="language.html">RU</a>
+          <a href="language.en.html" class="active">EN</a>
+        </div>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+        <button type="button" class="btn" id="themeToggle">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Contents</div>
+      <input type="search" id="tocFilter" class="sidebar-filter" placeholder="Filter sections...">
+      <ul class="toc-list">
+        <li><a href="#lexical">1. Lexical Structure</a></li>
+        <li><a href="#numbers">2. Numbers &amp; SI Prefixes</a></li>
+        <li><a href="#directives">3. %option &amp; %include Directives</a></li>
+        <li><a href="#structure">4. File Structure &amp; Blocks</a></li>
+        <li><a href="#components">5. Branch Definitions (%U, %I)</a></li>
+        <li><a href="#analyze">6. Analysis Block (%dc, %ac, %tran)</a></li>
+        <li><a href="#expressions">7. Expressions &amp; Functions</a></li>
+        <li><a href="#grammar">8. Summary Grammar (EBNF)</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <section id="lexical">
+        <h1>CircuitSolver Input Language Reference</h1>
+        <p>
+          An input circuit netlist is a plain-text module encoded in UTF-8 (with or without BOM), UTF-16LE, or UTF-16BE.
+        </p>
+
+        <h2>1. Lexical Structure</h2>
+        <ul>
+          <li><strong>Comments:</strong> single-line <code>// ...</code> to end of line and non-nested multi-line <code>/* ... */</code>.</li>
+          <li><strong>Line endings:</strong> supports <code>\n</code>, <code>\r\n</code>, standalone <code>\r</code>, and Unicode line separators <code>U+0085</code> (NEL), <code>U+2028</code> (LS), and <code>U+2029</code> (PS).</li>
+          <li><strong>Identifiers:</strong> follow Unicode Standard Annex #31 (UAX #31). Must start with a letter (<code>\p{L}</code>, <code>\p{Nl}</code>) or an underscore <code>_</code> followed by at least one alphanumeric character (a standalone <code>_</code> is not valid).</li>
+          <li><strong>Reserved keywords and prefixes:</strong>
+            <code>const</code>, <code>circuit</code>, <code>subcircuit</code>, <code>params</code>, <code>analyze</code>,
+            <code>%option</code>, <code>%include</code>, <code>%U</code>, <code>%I</code>, <code>%diff</code>, <code>%t</code>, <code>%gnd</code>, <code>%probe</code>, <code>%measure</code>, <code>%dc</code>, <code>%ac</code>, <code>%tran</code>, <code>%use</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="numbers">
+        <h2>2. Numbers &amp; SI Prefixes</h2>
+        <p>
+          Numeric literals are written in decimal notation with an optional fractional part and exponent (<code>[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?</code>), immediately followed (without whitespace) by an optional SI prefix and/or unit suffix.
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Prefix</th>
+              <th>Multiplier</th>
+              <th>Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>E</code>, <code>P</code>, <code>T</code>, <code>G</code></td><td>10<sup>18</sup>, 10<sup>15</sup>, 10<sup>12</sup>, 10<sup>9</sup></td><td><code>1.5GHz</code>, <code>2ГГц</code></td></tr>
+            <tr><td><code>M</code>, <code>meg</code></td><td>10<sup>6</sup></td><td><code>10MOhm</code>, <code>4.7meg</code>, <code>10МОм</code></td></tr>
+            <tr><td><code>k</code></td><td>10<sup>3</sup></td><td><code>10kOhm</code>, <code>0.4kV</code>, <code>10кОм</code></td></tr>
+            <tr><td><code>mil</code></td><td>25.4 × 10<sup>−6</sup></td><td><code>50mil</code></td></tr>
+            <tr><td><code>m</code></td><td>10<sup>−3</sup></td><td><code>100mH</code>, <code>25mA</code>, <code>100мГн</code></td></tr>
+            <tr><td><code>u</code>, <code>µ</code>, <code>мк</code></td><td>10<sup>−6</sup></td><td><code>4.7uF</code>, <code>10µF</code>, <code>4.7мкФ</code></td></tr>
+            <tr><td><code>n</code>, <code>p</code>, <code>f</code>, <code>a</code></td><td>10<sup>−9</sup>, 10<sup>−12</sup>, 10<sup>−15</sup>, 10<sup>−18</sup></td><td><code>100nF</code>, <code>8.854pF</code>, <code>15пФ</code></td></tr>
+            <tr><td>Bare unit</td><td>10<sup>0</sup></td><td><code>220V</code>, <code>50Hz</code>, <code>10Ohm</code>, <code>220В</code>, <code>10Ом</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="directives">
+        <h2>3. <code>%option</code> &amp; <code>%include</code> Directives</h2>
+        <p>
+          Directives must appear strictly at the top of the file (before any <code>const</code>, <code>circuit</code>, or <code>analyze</code> declarations), must fit on a single line, and end with a semicolon <code>;</code>. Line breaks inside a directive are forbidden.
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Directive Syntax</th>
+              <th>Argument &amp; Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>%option encoding = "TAG";</code></td><td>Source file character encoding (e.g., <code>"UTF-8"</code>, <code>"UTF-16LE"</code>, <code>"windows-1251"</code>).</td></tr>
+            <tr><td><code>%option msg_lang = "LANG";</code></td><td>2- or 3-letter ISO 639 diagnostic language code (<code>"en"</code>, <code>"ru"</code>, etc.).</td></tr>
+            <tr><td><code>%option diag_level = "LVL";</code></td><td>Minimum output severity level: <code>"info"</code>, <code>"warning"</code>, or <code>"error"</code>.</td></tr>
+            <tr><td><code>%option diag_error = "CAT-XXX";</code></td><td>Promotes the specified diagnostic code severity to error.</td></tr>
+            <tr><td><code>%option diag_warning = "CAT-XXX";</code></td><td>Overrides the specified diagnostic code severity to warning.</td></tr>
+            <tr><td><code>%option diag_note = "CAT-XXX";</code></td><td>Overrides the specified diagnostic code severity to informational note.</td></tr>
+            <tr><td><code>%option diag_suppress = "CAT-XXX";</code></td><td>Suppresses output of the specified diagnostic code.</td></tr>
+            <tr><td><code>%option diag_fatal = "CAT-XXX";</code></td><td>Marks the diagnostic code as fatal (aborts immediately when triggered).</td></tr>
+            <tr><td><code>%include "path/to/file.ma";</code></td><td>Includes an external netlist file into the current translation unit.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="structure">
+        <h2>4. File Structure &amp; Blocks</h2>
+        <p>
+          Following the directive header, a file contains a sequence of top-level declarations: global constants (<code>const</code>), circuit definitions (<code>circuit</code>), and simulation blocks (<code>analyze</code>).
+        </p>
+<pre><code>const R_base = 10Ohm, K_div = 2;
+
+circuit divider {
+    params R1 = R_base, R2 = R_base * K_div;
+    // Circuit constants and branch declarations
+}</code></pre>
+      </section>
+
+      <section id="components">
+        <h2>5. Branch Definitions (<code>%U</code>, <code>%I</code>)</h2>
+        <p>
+          Inside a <code>circuit</code> block, branches are defined by voltage or current constitutive equations between two nodes (a node identifier or the global reference ground <code>%gnd</code>):
+        </p>
+        <ul>
+          <li><strong>Voltage branch:</strong> <code>%U Name { node1, node2 } = comp_expr;</code></li>
+          <li><strong>Current branch:</strong> <code>%I Name { node1, node2 } = comp_expr;</code></li>
+          <li><strong>References inside branch expressions:</strong>
+            <ul>
+              <li><code>%U</code> — voltage across the current branch itself;</li>
+              <li><code>%U{node1, node2}</code> — potential difference between the specified nodes;</li>
+              <li><code>%I</code> — current through the current branch itself;</li>
+              <li><code>%I{BranchName}</code> — current through the named branch.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="analyze">
+        <h2>6. Analysis Block (<code>%dc</code>, <code>%ac</code>, <code>%tran</code>)</h2>
+        <p>
+          An <code>analyze Name { mode; params ...; %probe ...; }</code> block specifies the simulation mode, overridden parameters, and output probes:
+        </p>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Analysis Mode</th>
+              <th>Syntax &amp; Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Direct Current (DC)</td><td><code>%dc;</code></td></tr>
+            <tr><td>Alternating Current (AC)</td><td><code>%ac;</code>, <code>%ac(rms);</code>, or <code>%ac(amp);</code></td></tr>
+            <tr><td>Transient Simulation</td><td><code>%tran(t_end = ..., dt = ... [, t_start = ...] [, decimate = ...] [, method = be | trap | bdf2]);</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="expressions">
+        <h2>7. Expressions &amp; Functions</h2>
+        <ul>
+          <li><strong>Operators (in increasing order of precedence):</strong>
+            <code>+</code>, <code>-</code> (left-associative) →
+            <code>*</code>, <code>/</code> (left-associative) →
+            <code>^</code> (right-associative exponentiation) →
+            unary <code>+</code>, <code>-</code>.
+          </li>
+          <li><strong>Branch-specific constructs:</strong> current simulation time <code>%t</code> and time derivative <code>%diff(expr)</code>.</li>
+          <li><strong>Built-in mathematical functions:</strong>
+            <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>cot</code>,
+            <code>asin</code>, <code>acos</code>, <code>atan</code>,
+            <code>sinh</code>, <code>cosh</code>, <code>tanh</code>,
+            <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>sqrt</code>, <code>abs</code>.
+          </li>
+        </ul>
+      </section>
+
+      <section id="grammar">
+        <h2>8. Summary Grammar (EBNF)</h2>
+<pre><code>translation_unit ::= { option_stmt | include_stmt } { top_level_item }
+top_level_item   ::= circuit_decl | const_decl | analyze_decl
+
+option_stmt      ::= "%option" option_name "=" string_literal ";"
+include_stmt     ::= "%include" string_literal ";"
+
+const_decl       ::= "const" IDENT "=" expr { "," IDENT "=" expr } ";"
+param_decl       ::= [ "params" IDENT [ "=" expr ] { "," IDENT [ "=" expr ] } ";" ]
+
+circuit_decl     ::= "circuit" IDENT "{" param_decl { const_decl | component_decl ";" } "}"
+component_decl   ::= ( "%U" | "%I" ) IDENT "{" node_ref "," node_ref "}" "=" comp_expr
+node_ref         ::= IDENT | "%gnd"
+
+analyze_decl     ::= "analyze" IDENT "{" calc_mode param_decl { const_decl | probe_decl ";" } "}"
+calc_mode        ::= "%dc" ";"
+
+                   | "%ac" [ "(" ( "rms" | "amp" ) ")" ] ";"
+                   | "%tran" "(" tran_param { "," tran_param } ")" ";"
+tran_param       ::= ( "t_end" | "dt" | "t_start" | "decimate" ) "=" expr
+
+                   | "method" "=" ( "be" | "trap" | "bdf2" )
+probe_decl       ::= "%probe" IDENT "=" comp_expr</code></pre>
+      </section>
+    </main>
+  </div>
+  <script src="js/docs.js"></script>
+</body>
+</html>
