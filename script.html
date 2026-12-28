@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitSolver — Справочник скриптового языка ma::script</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        CircuitSolver <span class="brand-badge">v0.2.0 Docs</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Обзор</a>
+        <a href="language.html">Входной язык</a>
+        <a href="script.html" class="active">Скриптовый язык</a>
+        <a href="errors.html">Коды ошибок</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <a href="script.html" class="active">RU</a>
+          <a href="script.en.html">EN</a>
+        </div>
+        <button type="button" class="btn" id="themeToggle">🌙 Тёмная</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Содержание</div>
+      <input type="search" class="sidebar-filter" id="tocFilter" placeholder="Фильтр разделов...">
+      <ul class="toc-list">
+        <li><a href="#sec-overview">1. Назначение и архитектура</a></li>
+        <li><a href="#sec-types">2. Система типов и приведения</a></li>
+        <li><a href="#sec-literals">3. Литералы и интерполяция строк</a></li>
+        <li><a href="#sec-operators">4. Операторы, тернарный ? : и приоритеты</a></li>
+        <li><a href="#sec-control">5. Управляющие конструкции</a></li>
+        <li><a href="#sec-functions">6. Функции, замыкания и circuit(...)</a></li>
+        <li><a href="#sec-matrices">7. Массивы, матрицы и встроенные функции</a></li>
+        <li><a href="#sec-exceptions">8. Обработка исключений</a></li>
+        <li><a href="#sec-ffi">9. Внешние вызовы DLL/SO (extern)</a></li>
+        <li><a href="#sec-host">10. Интеграция со схемами и отчётами</a></li>
+        <li><a href="#sec-grammar">11. Сводная грамматика (EBNF)</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <h1>Справочник скриптового языка <code>ma::script</code></h1>
+      <p>
+        <code>ma::script</code> — встроенный статически типизированный язык программирования в составе
+        <code>CircuitSolver</code>, предназначенный для автоматизации расчётов, параметрических циклов,
+        обработки матриц и комплексных величин, формирования отчётов и вызова нативных библиотек без промежуточных обёрток.
+      </p>
+
+      <h2 id="sec-overview">1. Назначение и архитектура</h2>
+      <ul>
+        <li><strong>Единый файл описания:</strong> конструкции скрипта (переменные, функции, циклы, <code>print</code>/<code>println</code>) свободно сочетаются с декларациями <code>const</code>, <code>circuit</code> и <code>analyze</code> в одном <code>.ma</code>-файле.</li>
+        <li><strong>Гибридная стеково-фреймовая ВМ:</strong> исходный код проходит семантический анализ и компилируется в компактный байткод (<code>CSBC v1</code>) с поддержкой статических лексических ссылок (<em>static link</em>), трассировки исходных строк и пошаговой отладки через C API.</li>
+        <li><strong>Хронологический вывод:</strong> инструкции <code>print</code>, <code>println</code>, <code>%format</code> и блоки <code>analyze</code> помещаются в общую очередь отчётов <code>list_analyze</code> и выполняются строго в порядке следования в файле.</li>
+      </ul>
+
+      <h2 id="sec-types">2. Система типов и приведения</h2>
+      <p>Язык использует строгую статическую типизацию с поддержкой локального вывода типа через ключевое слово <code>var</code> и модификатора неизменяемости <code>const</code>.</p>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Тип</th><th>Представление</th><th>Описание и значение по умолчанию</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>void</code></td><td>—</td><td>Отсутствие возвращаемого значения процедуры.</td></tr>
+          <tr><td><code>bool</code></td><td><code>true</code> / <code>false</code></td><td>Логический тип (по умолчанию <code>false</code>).</td></tr>
+          <tr><td><code>byte</code></td><td><code>uint8_t</code></td><td>Беззнаковый байт <code>0..255</code> (по умолчанию <code>0</code>).</td></tr>
+          <tr><td><code>char</code></td><td><code>char32_t</code></td><td>Скалярное значение Unicode UTF-32 (по умолчанию <code>'\0'</code>).</td></tr>
+          <tr><td><code>int</code></td><td><code>int64_t</code></td><td>64-битное знаковое целое (по умолчанию <code>0</code>).</td></tr>
+          <tr><td><code>real</code></td><td><code>long double</code></td><td>Вещественное число повышенной точности (по умолчанию <code>0.0</code>).</td></tr>
+          <tr><td><code>complex</code></td><td><code>std::complex&lt;long double&gt;</code></td><td>Комплексное число <code>Re + Im·i</code> (по умолчанию <code>0 + 0i</code>).</td></tr>
+          <tr><td><code>string</code></td><td>UTF-16 / UTF-32</td><td>Неизменяемая строка символов (по умолчанию <code>""</code>).</td></tr>
+          <tr><td><code>T[]</code>, <code>T[,]</code></td><td>Многомерный массив</td><td>Массив элементов типа <code>T</code> произвольной размерности (<code>new T[n, m]</code> или литерал <code>{...}</code>).</td></tr>
+          <tr><td><code>matrix</code></td><td>Плотная матрица <code>real</code></td><td>Вещественная матрица с линейной алгеброй (<code>new matrix(r, c)</code> или <code>[[...], [...]]</code>).</td></tr>
+          <tr><td><code>cmatrix</code></td><td>Плотная матрица <code>complex</code></td><td>Комплексная матрица с поддержкой эрмитова сопряжения <code>.H()</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Семантика неявного расширения и явных приведений</h3>
+      <ul>
+        <li><strong>Цепочка неявного расширения чисел:</strong> <code>byte → int → real → complex</code>, а также <code>matrix → cmatrix</code>.</li>
+        <li><strong>Символы и строки:</strong> <code>char</code> неявно расширяется до <code>int</code> (код Unicode); в операции <code>+</code> со строкой (<code>string + T</code> или <code>T + string</code>) второй операнд автоматически форматируется в строку.</li>
+        <li><strong>Явное приведение:</strong> выполняется функциональным синтаксисом <code>int(x)</code>, <code>real(x)</code>, <code>byte(x)</code>, <code>char(code)</code>, <code>complex(re, im)</code>, <code>string(x)</code>. При выходе за диапазон <code>byte</code> (<code>0..255</code>) или <code>char</code> (<code>0..0x10FFFF</code>) генерируется исключение времени выполнения.</li>
+      </ul>
+      <h2 id="sec-literals">3. Литералы и интерполяция строк</h2>
+      <ul>
+        <li><strong>Числа и приставки СИ:</strong> поддерживаются стандартные десятичные и экспоненциальные литералы с СИ-префиксами (<code>10k</code>, <code>4.7u</code>, <code>100m</code>, <code>1.5G</code>) и мнимой единицей <code>i</code> или <code>I</code> (например, <code>3 + 4i</code>, <code>50mI</code>).</li>
+        <li><strong>Символы:</strong> заключаются в одинарные кавычки <code>'A'</code>, <code>'\n'</code>, <code>'\u03A9'</code>, <code>'\U0001F600'</code>.</li>
+        <li><strong>Обычные и буквальные строки:</strong> <code>"Текст с \n и \t"</code> и verbatim-строки <code>@"C:\Dir\file.ma"</code> (поддерживают многострочность и удвоение кавычек <code>""</code>).</li>
+        <li><strong>Интерполированные строки:</strong> <code>$"..."</code> и <code>$@"..."</code> вычисляют выражения внутри <code>{expr}</code> с необязательным спецификатором формата в стиле C# <code>{expr:FMT}</code>. Фигурные скобки экранируются как <code>{{</code> и <code>}}</code>.</li>
+      </ul>
+      <pre><code>real u = 220.456;
+int code = 255;
+println($"Напряжение: {u:F2} В, экспонента: {u:E3}, код: 0x{code:X4}, номер: {42:D5}");
+println($"Фигурные скобки: {{ значение = {u:N2} }}");</code></pre>
+
+      <h2 id="sec-operators">4. Операторы, тернарный <code>? :</code> и приоритеты</h2>
+      <p>Таблица приведена в порядке <strong>убывания</strong> приоритета (от высшего к низшему):</p>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Приоритет</th><th>Операторы</th><th>Ассоциативность</th><th>Семантика</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 (высший)</td><td><code>f(...)</code>, <code>a[...]</code>, <code>obj.member</code></td><td>Слева направо</td><td>Вызов функции, индексация массива/матрицы, доступ к полю/методу.</td></tr>
+          <tr><td>2</td><td><code>^</code></td><td>Справа налево</td><td>Возведение в степень: скаляр <code>a ^ b</code> и квадратная матрица <code>A ^ n</code> (<code>A ^ -1</code> — обратная матрица).</td></tr>
+          <tr><td>3</td><td><code>+</code>, <code>-</code>, <code>!</code>, <code>~</code></td><td>Справа налево</td><td>Унарный плюс/минус, логическое НЕ (<code>bool</code>), побитовое НЕ (<code>int</code>/<code>byte</code>).</td></tr>
+          <tr><td>4</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td>Слева направо</td><td>Умножение, деление, остаток от деления; для матриц — матричное произведение и умножение на скаляр.</td></tr>
+          <tr><td>5</td><td><code>+</code>, <code>-</code></td><td>Слева направо</td><td>Сложение и вычитание чисел/матриц; конкатенация строк для <code>string</code>.</td></tr>
+          <tr><td>6</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td><td>Слева направо</td><td>Побитовый сдвиг влево и вправо (целочисленные операнды).</td></tr>
+          <tr><td>7</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Слева направо</td><td>Операции сравнения (неприменимы к <code>complex</code> и матрицам).</td></tr>
+          <tr><td>8</td><td><code>==</code>, <code>!=</code></td><td>Слева направо</td><td>Проверка равенства и неравенства (включая <code>complex</code> и <code>string</code>).</td></tr>
+          <tr><td>9</td><td><code>&amp;</code></td><td>Слева направо</td><td>Побитовое И.</td></tr>
+          <tr><td>10</td><td><code>^</code> (битовое) / <code>|</code></td><td>Слева направо</td><td>Побитовое ИЛИ.</td></tr>
+          <tr><td>11</td><td><code>&amp;&amp;</code></td><td>Слева направо</td><td>Логическое И с укороченным (ленивым) вычислением.</td></tr>
+          <tr><td>12</td><td><code>||</code></td><td>Слева направо</td><td>Логическое ИЛИ с укороченным (ленивым) вычислением.</td></tr>
+          <tr><td>13</td><td><code>cond ? expr1 : expr2</code></td><td>Справа налево</td><td><strong>Тернарный условный оператор:</strong> вычисляет только выбранную ветвь.</td></tr>
+          <tr><td>14 (низший)</td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code>, <code>&gt;&gt;=</code></td><td>Справа налево</td><td>Присваивание и составное присваивание (возвращает присвоенное значение).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Семантика тернарного оператора <code>cond ? exprTrue : exprFalse</code>:</strong>
+        <ul>
+          <li>Условие <code>cond</code> обязано иметь тип <code>bool</code>.</li>
+          <li>Вычисление строго ленивое: если <code>cond == true</code>, ветвь <code>exprFalse</code> не вычисляется (и наоборот), что безопасно при проверке деления на ноль или границ массива.</li>
+          <li>Типы ветвей <code>T1</code> и <code>T2</code> приводятся к общему наименьшему надтипу (<code>int</code> и <code>real</code> → <code>real</code>; <code>real</code> и <code>complex</code> → <code>complex</code>; <code>matrix</code> и <code>cmatrix</code> → <code>cmatrix</code>). Если общего типа нет, семантический анализатор выдаёт ошибку <code>[SEM-*]</code>.</li>
+        </ul>
+      </div>
+
+      <h2 id="sec-control">5. Управляющие конструкции</h2>
+      <ul>
+        <li><strong>Ветвление:</strong> <code>if (cond) stmt [else stmt]</code> и многовариантный выбор <code>switch (expr) { case v1: ... break; default: ... }</code>.</li>
+        <li><strong>Циклы:</strong> <code>while (cond) stmt</code>, <code>do stmt while (cond);</code>, <code>for (init; cond; step) stmt</code> и обход коллекций <code>foreach (var x in arr) stmt</code>.</li>
+        <li><strong>Метки циклов:</strong> перед любым циклом можно указать метку <code>outer: for (...) { ... break outer; continue outer; }</code> для выхода или перехода к следующей итерации внешнего цикла.</li>
+      </ul>
+      <pre><code>outer:
+for (int i = 0; i &lt; 10; i += 1) {
+    for (int j = 0; j &lt; 10; j += 1) {
+        if (i * j &gt; 25) break outer;
+    }
+}</code></pre>
+      <h2 id="sec-functions">6. Функции, замыкания и <code>circuit(...)</code></h2>
+      <ul>
+        <li><strong>Объявление и перегрузка:</strong> функции объявляются как <code>RetType name(Type1 p1, Type2 p2) { ... }</code>. Допускается перегрузка по числу и типам параметров, а также прямая и взаимная рекурсия.</li>
+        <li><strong>Вложенные функции в стиле Pascal:</strong> внутри тела функции можно объявлять локальные функции. Вложенная функция имеет прямой доступ на чтение и запись к параметрам и локальным переменным объемлющих функций через механизм <em>static link</em>.</li>
+        <li><strong>Параметризованные схемы:</strong> конструкция <code>circuit Name(real R1, real C1) { ... }</code> создаёт фабрику схемы с переданными параметрами.</li>
+      </ul>
+      <pre><code>real integrateTrapezoid(real a, real b, int n) {
+    real f(real x) {
+        return sin(x) + a * 0.1; // доступ к параметру внешней функции
+    }
+    real h = (b - a) / n;
+    real sum = 0.5 * (f(a) + f(b));
+    for (int k = 1; k &lt; n; k += 1) {
+        sum += f(a + k * h);
+    }
+    return sum * h;
+}</code></pre>
+
+      <h2 id="sec-matrices">7. Массивы, матрицы и встроенные функции</h2>
+      <ul>
+        <li><strong>Массивы:</strong> создание <code>new real[3, 3]</code> или инициализатор <code>int[] v = { 10, 20, 30 };</code>; свойство <code>v.length</code> возвращает общее число элементов.</li>
+        <li><strong>Матрицы:</strong> операции <code>A + B</code>, <code>A - B</code>, <code>A * B</code>, <code>A / B</code> (<code>A * B^-1</code>), <code>A ^ -1</code> (обращение), <code>A.T()</code> (транспонирование), <code>A.H()</code> (эрмитово сопряжение).</li>
+        <li><strong>Встроенные математические и матричные функции:</strong> <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>cot</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>sinh</code>, <code>cosh</code>, <code>tanh</code>, <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>sqrt</code>, <code>abs</code>, <code>real(z)</code>, <code>imag(z)</code>, <code>complex(re, im)</code>, <code>det(A)</code>, <code>inv(A)</code>, <code>solve(A, b)</code>.</li>
+      </ul>
+
+      <h2 id="sec-exceptions">8. Обработка исключений</h2>
+      <p>Поддерживается структурная обработка исключений <code>try / catch / finally / throw</code>. Оператор <code>throw expr;</code> позволяет выбросить значение любого типа (строку, число, структуру данных), которое сопоставляется с блоками <code>catch (Type var)</code> или перехватывается универсальным <code>catch (...)</code>.</p>
+      <pre><code>try {
+    if (denom == 0.0) throw "Деление на ноль в расчёте";
+}
+catch (string msg) {
+    println($"Перехвачено: {msg}");
+}
+catch (...) {
+    println("Неизвестное исключение");
+}
+finally {
+    println("Блок очистки выполнен");
+}</code></pre>
+
+      <h2 id="sec-ffi">9. Внешние вызовы DLL/SO (<code>extern</code>)</h2>
+      <p>Директива <code>extern</code> связывает функцию из нативной библиотеки (<code>.dll</code> на Windows, <code>.so</code> на GNU/Linux) с поддержкой соглашений о вызовах <code>cdecl</code> и <code>stdcall</code> без ручного написания ассемблерных переходников:</p>
+      <pre><code>extern "kernel32.dll" stdcall int GetCurrentProcessId();
+extern "ucrtbase.dll" cdecl real hypot(real x, real y);
+
+println($"PID = {GetCurrentProcessId()}, гипотенуза = {hypot(3.0, 4.0):F2}");</code></pre>
+      <p>Относительные пути библиотек разрешаются относительно каталога текущего <code>.ma</code>-файла, а загрузка символа выполняется отложенно при первом вызове.</p>
+
+      <h2 id="sec-host">10. Интеграция со схемами и отчётами</h2>
+      <ul>
+        <li><code>print(a, b, ...)</code> и <code>println(a, b, ...)</code> — вывод аргументов в результирующий отчёт в строгом хронологическом порядке с блоками <code>analyze</code>.</li>
+        <li><code>%format(text);</code> и <code>%format(csv);</code> — переключение формата табличного вывода последующих расчётов в очереди отчётов.</li>
+      </ul>
+
+      <h2 id="sec-grammar">11. Сводная грамматика (EBNF)</h2>
+      <pre><code>script_item     ::= var_decl | func_decl | extern_decl | stmt
+var_decl        ::= [ "const" ] ( type_spec | "var" ) IDENT [ "=" expr ] ";"
+func_decl       ::= ( type_spec | "void" ) IDENT "(" [ param_list ] ")" block_stmt
+extern_decl     ::= "extern" STRING_LIT [ "cdecl" | "stdcall" ] ( type_spec | "void" ) IDENT "(" [ param_list ] ")" ";"
+stmt            ::= block_stmt | var_decl | if_stmt | switch_stmt | while_stmt
+
+                  | do_while_stmt | for_stmt | foreach_stmt | try_stmt
+                  | "throw" expr ";" | "return" [ expr ] ";"
+                  | ( "break" | "continue" ) [ IDENT ] ";"
+                  | ( "print" | "println" ) "(" [ arg_list ] ")" ";"
+                  | "%format" "(" ( "text" | "csv" ) ")" ";" | expr ";"
+cond_expr       ::= logical_or_expr [ "?" expr ":" cond_expr ]</code></pre>
+    </main>
+  </div>
+
+  <script src="js/docs.js"></script>
+</body>
+</html>
