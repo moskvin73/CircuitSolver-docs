@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CircuitSolver — ma::script Language Reference</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.en.html">
+        CircuitSolver <span class="brand-badge">v0.2.0 Docs</span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.en.html">Overview</a>
+        <a href="language.en.html">Input Language</a>
+        <a href="script.en.html" class="active">Script Language</a>
+        <a href="errors.en.html">Error Codes</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <a href="script.html">RU</a>
+          <a href="script.en.html" class="active">EN</a>
+        </div>
+        <button type="button" class="btn" id="themeToggle">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Contents</div>
+      <input type="search" class="sidebar-filter" id="tocFilter" placeholder="Filter sections...">
+      <ul class="toc-list">
+        <li><a href="#sec-overview">1. Purpose &amp; Architecture</a></li>
+        <li><a href="#sec-types">2. Type System &amp; Conversions</a></li>
+        <li><a href="#sec-literals">3. Literals &amp; String Interpolation</a></li>
+        <li><a href="#sec-operators">4. Operators, Ternary ? : &amp; Precedence</a></li>
+        <li><a href="#sec-control">5. Control Flow Statements</a></li>
+        <li><a href="#sec-functions">6. Functions, Closures &amp; circuit(...)</a></li>
+        <li><a href="#sec-matrices">7. Arrays, Matrices &amp; Built-ins</a></li>
+        <li><a href="#sec-exceptions">8. Exception Handling</a></li>
+        <li><a href="#sec-ffi">9. Native DLL/SO Calls (extern)</a></li>
+        <li><a href="#sec-host">10. Circuit &amp; Report Integration</a></li>
+        <li><a href="#sec-grammar">11. Summary Grammar (EBNF)</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <h1><code>ma::script</code> Language Reference</h1>
+      <p>
+        <code>ma::script</code> is an embedded statically typed programming language inside
+        <code>CircuitSolver</code> designed for simulation automation, parametric sweeps,
+        matrix and complex arithmetic, report generation, and direct native library calls without glue code.
+      </p>
+
+      <h2 id="sec-overview">1. Purpose &amp; Architecture</h2>
+      <ul>
+        <li><strong>Unified Netlist Module:</strong> imperative script constructs (variables, functions, loops, <code>print</code>/<code>println</code>) seamlessly coexist with declarative <code>const</code>, <code>circuit</code>, and <code>analyze</code> blocks inside a single <code>.ma</code> file.</li>
+        <li><strong>Hybrid Stack-Frame VM:</strong> source code undergoes static semantic analysis and compiles into compact bytecode (<code>CSBC v1</code>) supporting Pascal-style static lexical links, source-span tracking, and step-by-step debugging via the C API.</li>
+        <li><strong>Chronological Report Queue:</strong> <code>print</code>, <code>println</code>, <code>%format</code>, and <code>analyze</code> blocks are queued into a unified <code>list_analyze</code> pipeline and evaluated strictly in source order.</li>
+      </ul>
+
+      <h2 id="sec-types">2. Type System &amp; Conversions</h2>
+      <p>The language enforces strong static typing with local type inference via <code>var</code> and immutability via <code>const</code>.</p>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Type</th><th>Representation</th><th>Description &amp; Default Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>void</code></td><td>—</td><td>Absence of a return value for procedures.</td></tr>
+          <tr><td><code>bool</code></td><td><code>true</code> / <code>false</code></td><td>Boolean type (default: <code>false</code>).</td></tr>
+          <tr><td><code>byte</code></td><td><code>uint8_t</code></td><td>Unsigned 8-bit integer <code>0..255</code> (default: <code>0</code>).</td></tr>
+          <tr><td><code>char</code></td><td><code>char32_t</code></td><td>Unicode UTF-32 scalar value (default: <code>'\0'</code>).</td></tr>
+          <tr><td><code>int</code></td><td><code>int64_t</code></td><td>64-bit signed integer (default: <code>0</code>).</td></tr>
+          <tr><td><code>real</code></td><td><code>long double</code></td><td>Extended-precision floating-point number (default: <code>0.0</code>).</td></tr>
+          <tr><td><code>complex</code></td><td><code>std::complex&lt;long double&gt;</code></td><td>Complex number <code>Re + Im·i</code> (default: <code>0 + 0i</code>).</td></tr>
+          <tr><td><code>string</code></td><td>UTF-16 / UTF-32</td><td>Immutable Unicode character string (default: <code>""</code>).</td></tr>
+          <tr><td><code>T[]</code>, <code>T[,]</code></td><td>Multi-dimensional array</td><td>Array of element type <code>T</code> (created via <code>new T[n, m]</code> or initializer <code>{...}</code>).</td></tr>
+          <tr><td><code>matrix</code></td><td>Dense <code>real</code> matrix</td><td>Real-valued matrix supporting linear algebra (<code>new matrix(r, c)</code> or <code>[[...], [...]]</code>).</td></tr>
+          <tr><td><code>cmatrix</code></td><td>Dense <code>complex</code> matrix</td><td>Complex-valued matrix supporting Hermitian transpose <code>.H()</code>.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Implicit Widening &amp; Explicit Cast Semantics</h3>
+      <ul>
+        <li><strong>Numeric widening chain:</strong> <code>byte → int → real → complex</code>, and <code>matrix → cmatrix</code>.</li>
+        <li><strong>Characters and strings:</strong> <code>char</code> widens implicitly to <code>int</code> (Unicode code point); in string concatenation (<code>string + T</code> or <code>T + string</code>), the non-string operand is automatically formatted to a string.</li>
+        <li><strong>Explicit casts:</strong> performed with functional syntax <code>int(x)</code>, <code>real(x)</code>, <code>byte(x)</code>, <code>char(code)</code>, <code>complex(re, im)</code>, <code>string(x)</code>. Out-of-range values for <code>byte</code> (<code>0..255</code>) or <code>char</code> (<code>0..0x10FFFF</code>) raise a runtime exception.</li>
+      </ul>
+      <h2 id="sec-literals">3. Literals &amp; String Interpolation</h2>
+      <ul>
+        <li><strong>Numbers &amp; SI Prefixes:</strong> decimal and scientific literals support SI prefixes (<code>10k</code>, <code>4.7u</code>, <code>100m</code>, <code>1.5G</code>) and the imaginary suffix <code>i</code> or <code>I</code> (e.g., <code>3 + 4i</code>, <code>50mI</code>).</li>
+        <li><strong>Character literals:</strong> enclosed in single quotes: <code>'A'</code>, <code>'\n'</code>, <code>'\u03A9'</code>, <code>'\U0001F600'</code>.</li>
+        <li><strong>Regular &amp; Verbatim Strings:</strong> escaped strings <code>"Line 1\nLine 2"</code> and verbatim multi-line strings <code>@"C:\Dir\file.ma"</code> (quotes are escaped by doubling <code>""</code>).</li>
+        <li><strong>Interpolated Strings:</strong> <code>$"..."</code> and <code>$@"..."</code> evaluate embedded expressions inside <code>{expr}</code> with optional C#-style format specifiers <code>{expr:FMT}</code>. Literal braces are escaped as <code>{{</code> and <code>}}</code>.</li>
+      </ul>
+      <pre><code>real u = 220.456;
+int code = 255;
+println($"Voltage: {u:F2} V, scientific: {u:E3}, hex: 0x{code:X4}, padded: {42:D5}");
+println($"Literal braces: {{ value = {u:N2} }}");</code></pre>
+
+      <h2 id="sec-operators">4. Operators, Ternary <code>? :</code> &amp; Precedence</h2>
+      <p>Operators are listed from <strong>highest</strong> to <strong>lowest</strong> precedence:</p>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Precedence</th><th>Operators</th><th>Associativity</th><th>Semantics</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 (highest)</td><td><code>f(...)</code>, <code>a[...]</code>, <code>obj.member</code></td><td>Left-to-right</td><td>Function call, array/matrix indexing, member/method access.</td></tr>
+          <tr><td>2</td><td><code>^</code></td><td>Right-to-left</td><td>Exponentiation: scalar <code>a ^ b</code> and square matrix power <code>A ^ n</code> (<code>A ^ -1</code> computes matrix inverse).</td></tr>
+          <tr><td>3</td><td><code>+</code>, <code>-</code>, <code>!</code>, <code>~</code></td><td>Right-to-left</td><td>Unary plus/minus, logical NOT (<code>bool</code>), bitwise NOT (<code>int</code>/<code>byte</code>).</td></tr>
+          <tr><td>4</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td>Left-to-right</td><td>Multiplication, division, remainder; matrix multiplication and scalar scaling.</td></tr>
+          <tr><td>5</td><td><code>+</code>, <code>-</code></td><td>Left-to-right</td><td>Numeric/matrix addition and subtraction; string concatenation for <code>string</code>.</td></tr>
+          <tr><td>6</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td><td>Left-to-right</td><td>Bitwise left and right shift (integer operands).</td></tr>
+          <tr><td>7</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Left-to-right</td><td>Relational ordering operators (not applicable to <code>complex</code> or matrices).</td></tr>
+          <tr><td>8</td><td><code>==</code>, <code>!=</code></td><td>Left-to-right</td><td>Equality and inequality comparison (including <code>complex</code> and <code>string</code>).</td></tr>
+          <tr><td>9</td><td><code>&amp;</code></td><td>Left-to-right</td><td>Bitwise AND.</td></tr>
+          <tr><td>10</td><td><code>|</code></td><td>Left-to-right</td><td>Bitwise OR.</td></tr>
+          <tr><td>11</td><td><code>&amp;&amp;</code></td><td>Left-to-right</td><td>Short-circuit logical AND.</td></tr>
+          <tr><td>12</td><td><code>||</code></td><td>Left-to-right</td><td>Short-circuit logical OR.</td></tr>
+          <tr><td>13</td><td><code>cond ? expr1 : expr2</code></td><td>Right-to-left</td><td><strong>Ternary conditional operator:</strong> evaluates only the selected branch.</td></tr>
+          <tr><td>14 (lowest)</td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>&amp;=</code>, <code>|=</code>, <code>^=</code>, <code>&lt;&lt;=</code>, <code>&gt;&gt;=</code></td><td>Right-to-left</td><td>Simple and compound assignment (yields the assigned value).</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Ternary Conditional Operator Semantics (<code>cond ? exprTrue : exprFalse</code>):</strong>
+        <ul>
+          <li>The condition <code>cond</code> must evaluate to type <code>bool</code>.</li>
+          <li>Evaluation is strictly lazy (short-circuiting): if <code>cond == true</code>, <code>exprFalse</code> is never evaluated (and vice versa), preventing division by zero or out-of-bounds indexing in the untaken branch.</li>
+          <li>Branch types <code>T1</code> and <code>T2</code> are promoted to their least common supertype (<code>int</code> and <code>real</code> → <code>real</code>; <code>real</code> and <code>complex</code> → <code>complex</code>; <code>matrix</code> and <code>cmatrix</code> → <code>cmatrix</code>). Incompatible branch types produce a semantic error <code>[SEM-*]</code>.</li>
+        </ul>
+      </div>
+
+      <h2 id="sec-control">5. Control Flow Statements</h2>
+      <ul>
+        <li><strong>Branching:</strong> <code>if (cond) stmt [else stmt]</code> and multi-way <code>switch (expr) { case v1: ... break; default: ... }</code>.</li>
+        <li><strong>Loops:</strong> <code>while (cond) stmt</code>, <code>do stmt while (cond);</code>, <code>for (init; cond; step) stmt</code>, and collection iteration <code>foreach (var x in arr) stmt</code>.</li>
+        <li><strong>Loop Labels:</strong> any loop can be prefixed with a label <code>outer: for (...) { ... break outer; continue outer; }</code> to break out of or continue an enclosing loop directly.</li>
+      </ul>
+      <pre><code>outer:
+for (int i = 0; i &lt; 10; i += 1) {
+    for (int j = 0; j &lt; 10; j += 1) {
+        if (i * j &gt; 25) break outer;
+    }
+}</code></pre>
+      <h2 id="sec-functions">6. Functions, Closures &amp; <code>circuit(...)</code></h2>
+      <ul>
+        <li><strong>Declarations &amp; Overloading:</strong> functions are declared as <code>RetType name(Type1 p1, Type2 p2) { ... }</code>. Overloading by parameter count/types as well as direct and mutual recursion are supported.</li>
+        <li><strong>Pascal-Style Nested Functions:</strong> functions declared inside another function have direct read/write lexical access to enclosing parameters and local variables via VM static links.</li>
+        <li><strong>Parametric Circuits:</strong> <code>circuit Name(real R1, real C1) { ... }</code> defines a parameterized circuit factory instantiated with script arguments.</li>
+      </ul>
+      <pre><code>real integrateTrapezoid(real a, real b, int n) {
+    real f(real x) {
+        return sin(x) + a * 0.1; // accesses enclosing function parameter
+    }
+    real h = (b - a) / n;
+    real sum = 0.5 * (f(a) + f(b));
+    for (int k = 1; k &lt; n; k += 1) {
+        sum += f(a + k * h);
+    }
+    return sum * h;
+}</code></pre>
+
+      <h2 id="sec-matrices">7. Arrays, Matrices &amp; Built-ins</h2>
+      <ul>
+        <li><strong>Arrays:</strong> allocated via <code>new real[3, 3]</code> or initialized via <code>int[] v = { 10, 20, 30 };</code>; <code>v.length</code> returns the total element count.</li>
+        <li><strong>Matrices:</strong> support <code>A + B</code>, <code>A - B</code>, <code>A * B</code>, <code>A / B</code> (<code>A * B^-1</code>), <code>A ^ -1</code> (inverse), <code>A.T()</code> (transpose), and <code>A.H()</code> (conjugate transpose).</li>
+        <li><strong>Built-in Math &amp; Matrix Functions:</strong> <code>sin</code>, <code>cos</code>, <code>tan</code>, <code>cot</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>sinh</code>, <code>cosh</code>, <code>tanh</code>, <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>sqrt</code>, <code>abs</code>, <code>real(z)</code>, <code>imag(z)</code>, <code>complex(re, im)</code>, <code>det(A)</code>, <code>inv(A)</code>, <code>solve(A, b)</code>.</li>
+      </ul>
+
+      <h2 id="sec-exceptions">8. Exception Handling</h2>
+      <p>Structured exception handling is provided via <code>try / catch / finally / throw</code>. Any value (string, integer, custom data) can be thrown with <code>throw expr;</code> and matched against typed handlers <code>catch (Type var)</code> or a catch-all <code>catch (...)</code>.</p>
+      <pre><code>try {
+    if (denom == 0.0) throw "Division by zero in calculation";
+}
+catch (string msg) {
+    println($"Caught: {msg}");
+}
+catch (...) {
+    println("Unknown exception");
+}
+finally {
+    println("Cleanup block executed");
+}</code></pre>
+
+      <h2 id="sec-ffi">9. Native DLL/SO Calls (<code>extern</code>)</h2>
+      <p>The <code>extern</code> declaration binds functions from native shared libraries (<code>.dll</code> on Windows, <code>.so</code> on GNU/Linux) supporting <code>cdecl</code> and <code>stdcall</code> calling conventions without hand-written assembly shims:</p>
+      <pre><code>extern "kernel32.dll" stdcall int GetCurrentProcessId();
+extern "ucrtbase.dll" cdecl real hypot(real x, real y);
+
+println($"PID = {GetCurrentProcessId()}, hypot = {hypot(3.0, 4.0):F2}");</code></pre>
+      <p>Relative library paths are resolved relative to the directory of the enclosing <code>.ma</code> file, and symbol resolution is deferred until the first call.</p>
+
+      <h2 id="sec-host">10. Circuit &amp; Report Integration</h2>
+      <ul>
+        <li><code>print(a, b, ...)</code> and <code>println(a, b, ...)</code> — emit formatted text into the output report in strict chronological order alongside <code>analyze</code> blocks.</li>
+        <li><code>%format(text);</code> and <code>%format(csv);</code> — switch the tabular output format for subsequent simulation reports.</li>
+      </ul>
+
+      <h2 id="sec-grammar">11. Summary Grammar (EBNF)</h2>
+      <pre><code>script_item     ::= var_decl | func_decl | extern_decl | stmt
+var_decl        ::= [ "const" ] ( type_spec | "var" ) IDENT [ "=" expr ] ";"
+func_decl       ::= ( type_spec | "void" ) IDENT "(" [ param_list ] ")" block_stmt
+extern_decl     ::= "extern" STRING_LIT [ "cdecl" | "stdcall" ] ( type_spec | "void" ) IDENT "(" [ param_list ] ")" ";"
+stmt            ::= block_stmt | var_decl | if_stmt | switch_stmt | while_stmt
+
+                  | do_while_stmt | for_stmt | foreach_stmt | try_stmt
+                  | "throw" expr ";" | "return" [ expr ] ";"
+                  | ( "break" | "continue" ) [ IDENT ] ";"
+                  | ( "print" | "println" ) "(" [ arg_list ] ")" ";"
+                  | "%format" "(" ( "text" | "csv" ) ")" ";" | expr ";"
+cond_expr       ::= logical_or_expr [ "?" expr ":" cond_expr ]</code></pre>
+    </main>
+  </div>
+
+  <script src="js/docs.js"></script>
+</body>
+</html>
